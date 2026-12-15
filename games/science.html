@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر العلوم التفاعلي | أكاديمية سيليا التعليمية</title>
+<meta name="description" content="الجدول الدوري الحديث التفاعلي وتجارب افتراضية وتحدي أسئلة علمية مع مصادر موثوقة من أكاديمية سيليا.">
+<meta name="theme-color" content="#0D0F12">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F12;--cd:#1B1F26;--cd2:#20252D;--tx:#F3F0E6;--mu:#BFBAAC;--gold:#C9A24B;--gold2:#E8CC82;--bd:rgba(201,162,75,.32);--ok:#4ADE80;--no:#F87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:radial-gradient(circle at 80% -10%,rgba(201,162,75,.16),transparent 45%),var(--bg);color:var(--tx);min-height:100vh;line-height:1.7}
+h1,h2,h3{font-family:'El Messiri','IBM Plex Sans Arabic',sans-serif;margin:0}
+a{color:var(--gold2)}
+.wrap{max-width:1040px;margin:0 auto;padding:14px}
+.brand{display:flex;align-items:center;gap:16px;padding:14px 18px;background:linear-gradient(135deg,#1B1F26,#0D0F12);border:1px solid rgba(201,162,75,.5);border-radius:16px;box-shadow:0 0 28px rgba(201,162,75,.15)}
+.brand img{width:70px;height:70px;border-radius:50%;flex:none}
+.brand h1{color:var(--gold2);font-size:1.4rem}.brand small{color:var(--mu)}
+.back{margin-inline-start:auto;font-size:.88rem;border:1px solid var(--bd);border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}.back:hover{background:var(--gold);color:#0D0F12}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.tabs button,.chip,.btn{font:inherit;cursor:pointer;border-radius:12px;transition:.2s}
+.tabs button{padding:11px 6px;border:1px solid var(--bd);background:rgba(201,162,75,.08);color:var(--tx);font-weight:600}
+.tabs button.on{background:var(--gold);color:#0D0F12}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
+.box h2{color:var(--gold2);font-size:1.25rem;margin-bottom:6px}.muted{color:var(--mu);font-size:.92rem}
+.btn{padding:11px 22px;border:0;background:linear-gradient(135deg,#E8CC82,#C9A24B);color:#0D0F12;font-weight:700}.btn:hover{filter:brightness(1.08)}
+.btn.g{background:rgba(201,162,75,.08);color:var(--tx);border:1.5px solid var(--gold)}
+.chip{padding:8px 14px;border:1px solid var(--bd);background:#0D0F12;color:var(--tx);font-size:.92rem}
+.chip.on{background:var(--gold);color:#0D0F12;border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input[type=search],select{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--bd);background:#0D0F12;color:var(--tx);min-width:0}
+input[type=range]{width:100%;accent-color:var(--gold)}
+/* periodic table */
+.pt-scroll{overflow-x:auto;padding-bottom:8px;direction:ltr}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(40px,1fr));grid-template-rows:repeat(7,auto) 14px auto auto;gap:3px;min-width:760px}
+.el{border:0;border-radius:6px;padding:3px 0;color:#0D0F12;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15;transition:.15s;aspect-ratio:1/1.05}
+.el small{font-size:.58rem;opacity:.8}.el b{font-size:1rem}
+.el:hover,.el.sel{transform:scale(1.18);z-index:2;box-shadow:0 0 0 2px #fff}
+.el.dim{opacity:.18}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.lg{display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--bd);border-radius:999px;background:none;color:var(--tx);font:inherit;font-size:.82rem;cursor:pointer}
+.lg i{width:12px;height:12px;border-radius:3px;display:block}.lg.on{background:rgba(201,162,75,.2);border-color:var(--gold)}
+.detail{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+.big{height:110px;border-radius:14px;color:#0D0F12;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'El Messiri'}
+.big b{font-size:2.8rem;line-height:1}.big span{font-size:.9rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.facts div{background:#0D0F12;border-radius:10px;padding:8px 12px}.facts small{display:block;color:var(--mu);font-size:.78rem}.facts b{font-size:1rem}
+/* experiments */
+.beaker{position:relative;height:250px;border:3px solid rgba(255,255,255,.55);border-top:0;border-radius:0 0 26px 26px;background:rgba(255,255,255,.04);overflow:hidden;max-width:230px;margin:10px auto}
+.liq{position:absolute;inset:22px 0 0;transition:background .6s}
+.obj{position:absolute;inset-inline:0;margin:auto;width:54px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:.8rem;color:#0D0F12;font-weight:700;top:-55px;transition:top 1.6s cubic-bezier(.3,.7,.4,1)}
+.phbar{height:14px;border-radius:7px;background:linear-gradient(90deg,#e53935,#c2185b,#7e57c2,#3f7fd8,#26a69a,#43a047,#fdd835);position:relative;margin:26px 0 6px;direction:ltr}
+.phbar i{position:absolute;top:-8px;width:4px;height:30px;background:#fff;border-radius:2px;transition:left .5s}
+.phbar+div{display:flex;justify-content:space-between;direction:ltr;font-size:.75rem;color:var(--mu)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.res{background:#0D0F12;border-radius:12px;padding:12px 14px;margin-top:10px;border-inline-start:4px solid var(--gold)}
+canvas{width:100%;max-width:420px;height:170px;background:#0D0F12;border:1px solid var(--bd);border-radius:12px;display:block;margin:10px auto}
+.temp{font-family:'El Messiri';font-size:2.4rem;color:var(--gold2);text-align:center;direction:ltr}
+/* quiz */
+.bar{height:8px;border-radius:4px;background:#0D0F12;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9A7A2E,#E8CC82);transition:width .4s}
+.q{font-family:'El Messiri';font-size:1.3rem;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:start;margin-bottom:8px;padding:12px 16px;border:1.5px solid var(--bd);border-radius:12px;background:#0D0F12;color:var(--tx);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--gold)}.opt.ok{background:rgba(74,222,128,.15);border-color:var(--ok)}.opt.no{background:rgba(248,113,113,.15);border-color:var(--no)}
+.src li{margin-bottom:12px}.src b{display:block}
+@media(max-width:640px){.two{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.big{height:90px}.brand img{width:54px;height:54px}.brand h1{font-size:1.1rem}.tabs button{font-size:.85rem}.brand{flex-wrap:wrap}}
+.tabs{grid-template-columns:repeat(6,1fr)}
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.acard{font:inherit;cursor:pointer;text-align:start;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:#0D0F12;color:var(--tx);transition:.2s}.acard:hover{border-color:var(--gold);transform:translateY(-2px)}
+.bigword{font-family:'El Messiri';font-size:2rem;text-align:center;padding:26px 10px;background:#0D0F12;border-radius:14px;margin:12px 0;color:var(--gold2)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opt.sel{border-color:var(--gold);background:rgba(201,162,75,.18)}
+.bulb{width:96px;height:96px;border-radius:50%;margin:14px auto;background:#333;border:3px solid rgba(255,255,255,.4);transition:.2s}
+label{display:block;margin:10px 0 4px;color:var(--mu)}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(3,1fr)}.mt{gap:8px}.opt{padding:10px 12px;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img src="../top-image.png" alt="شعار أكاديمية سيليا"><div><h1>أكاديمية سيليا التعليمية</h1><small>مختبر العلوم التفاعلي</small></div><a class="back" href="../index.html#games" target="_top">العودة إلى الموقع</a></div>
+<div class="tabs" role="tablist"><button data-t="pt" class="on">الجدول الدوري</button><button data-t="ex">التجارب</button><button data-t="ac">الأنشطة</button><button data-t="pr">المسائل</button><button data-t="qz">الأسئلة</button><button data-t="sr">المصادر</button></div>
+<main id="app"></main>
+<p class="muted" style="text-align:center;margin:24px 0">أكاديمية سيليا التعليمية &copy; 2026</p>
+</div>
+<script>
+/* ===== data ===== */
+const S={
+iupac:{n:'IUPAC — الجدول الدوري للعناصر',u:'https://iupac.org/what-we-do/periodic-table-of-elements/'},
+ciaaw:{n:'CIAAW — الأوزان الذرية القياسية',u:'https://ciaaw.org/atomic-weights.htm'},
+pubchem:{n:'PubChem — الجدول الدوري (NIH/NCBI)',u:'https://pubchem.ncbi.nlm.nih.gov/periodic-table/'},
+rsc:{n:'الجمعية الملكية للكيمياء (RSC) — الجدول الدوري',u:'https://periodic-table.rsc.org/'},
+group3:{n:'Scerri، «Provisional Report on Discussions on Group 3 of the Periodic Table»، Chemistry International، 2021',u:'https://doi.org/10.1515/ci-2021-0115'},
+usgs:{n:'USGS — مدرسة علوم المياه: pH والماء',u:'https://www.usgs.gov/water-science-school/science/ph-and-water'},
+nist:{n:'NIST Chemistry WebBook — الماء (H₂O)',u:'https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185'},
+openP:{n:'OpenStax — Physics (فيزياء المرحلة الثانوية)',u:'https://openstax.org/books/physics/pages/preface'},
+openC:{n:'OpenStax — Chemistry 2e',u:'https://openstax.org/books/chemistry-2e/pages/preface'},
+openB:{n:'OpenStax — Biology 2e',u:'https://openstax.org/books/biology-2e/pages/preface'},
+openA:{n:'OpenStax — Astronomy 2e',u:'https://openstax.org/books/astronomy-2e/pages/preface'},
+nasa:{n:'NASA — الكواكب والمجموعة الشمسية',u:'https://science.nasa.gov/solar-system/planets/'},
+climate:{n:'NASA — تغير المناخ',u:'https://science.nasa.gov/climate-change/'},
+usgswc:{n:'USGS — دورة الماء',u:'https://www.usgs.gov/water-science-school/science/water-cycle'},
+eia:{n:'U.S. EIA — شرح الطاقة (Energy Explained)',u:'https://www.eia.gov/energyexplained/'},
+medline:{n:'MedlinePlus (NIH) — موسوعة الصحة وجسم الإنسان',u:'https://medlineplus.gov/'},
+crc:{n:'CRC Handbook of Chemistry and Physics — جداول الكثافة (مرجع مطبوع/إلكتروني)',u:null}};
+const RAW="H|هيدروجين|1.008;He|هيليوم|4.0026;Li|ليثيوم|6.94;Be|بيريليوم|9.0122;B|بورون|10.81;C|كربون|12.011;N|نيتروجين|14.007;O|أكسجين|15.999;F|فلور|18.998;Ne|نيون|20.180;Na|صوديوم|22.990;Mg|مغنيسيوم|24.305;Al|ألومنيوم|26.982;Si|سيليكون|28.085;P|فوسفور|30.974;S|كبريت|32.06;Cl|كلور|35.45;Ar|أرجون|39.95;K|بوتاسيوم|39.098;Ca|كالسيوم|40.078;Sc|سكانديوم|44.956;Ti|تيتانيوم|47.867;V|فاناديوم|50.942;Cr|كروم|51.996;Mn|منغنيز|54.938;Fe|حديد|55.845;Co|كوبالت|58.933;Ni|نيكل|58.693;Cu|نحاس|63.546;Zn|خارصين (زنك)|65.38;Ga|غاليوم|69.723;Ge|جرمانيوم|72.630;As|زرنيخ|74.922;Se|سيلينيوم|78.971;Br|بروم|79.904;Kr|كريبتون|83.798;Rb|روبيديوم|85.468;Sr|سترونشيوم|87.62;Y|إيتريوم|88.906;Zr|زركونيوم|91.224;Nb|نيوبيوم|92.906;Mo|موليبدنوم|95.95;Tc|تكنيشيوم|98;Ru|روثينيوم|101.07;Rh|روديوم|102.91;Pd|بلاديوم|106.42;Ag|فضة|107.87;Cd|كادميوم|112.41;In|إنديوم|114.82;Sn|قصدير|118.71;Sb|أنتيمون|121.76;Te|تيلوريوم|127.60;I|يود|126.90;Xe|زينون|131.29;Cs|سيزيوم|132.91;Ba|باريوم|137.33;La|لانثانوم|138.91;Ce|سيريوم|140.12;Pr|براسيوديميوم|140.91;Nd|نيوديميوم|144.24;Pm|بروميثيوم|145;Sm|ساماريوم|150.36;Eu|يوروبيوم|151.96;Gd|جادولينيوم|157.25;Tb|تيربيوم|158.93;Dy|ديسبروسيوم|162.50;Ho|هولميوم|164.93;Er|إربيوم|167.26;Tm|ثوليوم|168.93;Yb|إتربيوم|173.05;Lu|لوتيتيوم|174.97;Hf|هافنيوم|178.49;Ta|تانتالوم|180.95;W|تنجستن|183.84;Re|رينيوم|186.21;Os|أوزميوم|190.23;Ir|إيريديوم|192.22;Pt|بلاتين|195.08;Au|ذهب|196.97;Hg|زئبق|200.59;Tl|ثاليوم|204.38;Pb|رصاص|207.2;Bi|بزموت|208.98;Po|بولونيوم|209;At|أستاتين|210;Rn|رادون|222;Fr|فرانسيوم|223;Ra|راديوم|226;Ac|أكتينيوم|227;Th|ثوريوم|232.04;Pa|بروتكتينيوم|231.04;U|يورانيوم|238.03;Np|نبتونيوم|237;Pu|بلوتونيوم|244;Am|أمريسيوم|243;Cm|كوريوم|247;Bk|بيركليوم|247;Cf|كاليفورنيوم|251;Es|أينشتاينيوم|252;Fm|فيرميوم|257;Md|مندليفيوم|258;No|نوبليوم|259;Lr|لورنسيوم|266;Rf|رذرفورديوم|267;Db|دوبنيوم|268;Sg|سيبورجيوم|269;Bh|بوريوم|270;Hs|هاسيوم|277;Mt|مايتنريوم|278;Ds|دارمشتاتيوم|281;Rg|رونتجينيوم|282;Cn|كوبرنيسيوم|285;Nh|نيهونيوم|286;Fl|فليروفيوم|289;Mc|موسكوفيوم|290;Lv|ليفرموريوم|293;Ts|تينيسين|294;Og|أوغانيسون|294";
+const EL=RAW.split(';').map((s,i)=>{const [y,n,m]=s.split('|');return{z:i+1,y,n,m:+m}});
+const CATS={alk:['فلزات قلوية','#FF8A65'],alke:['فلزات قلوية ترابية','#FFD54F'],tr:['فلزات انتقالية','#64B5F6'],post:['فلزات ما بعد الانتقالية','#4DB6AC'],meta:['أشباه فلزات','#BA68C8'],non:['لافلزات','#81C784'],hal:['هالوجينات','#F06292'],nob:['غازات نبيلة','#9FA8DA'],lan:['لانثانيدات','#4DD0E1'],act:['أكتينيدات','#BCAAA4']};
+const L=(a,z)=>a.includes(z);
+function cat(z){if(L([3,11,19,37,55,87],z))return'alk';if(L([4,12,20,38,56,88],z))return'alke';if(L([9,17,35,53,85,117],z))return'hal';if(L([2,10,18,36,54,86,118],z))return'nob';if(L([5,14,32,33,51,52],z))return'meta';if(L([1,6,7,8,15,16,34],z))return'non';if(z>=57&&z<=71)return'lan';if(z>=89&&z<=103)return'act';if(L([13,31,49,50,81,82,83,84,113,114,115,116],z))return'post';return'tr'}
+function pos(z){if(z==1)return[1,1];if(z==2)return[1,18];if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];if(z<=12)return[3,z-10];if(z<=18)return[3,z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];if(z<=56)return[6,z-54];if(z<=70)return[9,z-54];if(z==71)return[6,3];if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];if(z<=102)return[10,z-86];if(z==103)return[7,3];return[7,z-100]}
+const $=s=>document.querySelector(s),app=$('#app');
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const srcLink=k=>S[k].u?`<a href="${S[k].u}" target="_blank" rel="noopener">${S[k].n}</a>`:S[k].n;
+let anim=0;
+/* ===== tabs ===== */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));go(b.dataset.t)});
+function go(t){cancelAnimationFrame(anim);({pt:ptab,ex:extab,ac:actab,pr:prtab,qz:qztab,sr:srtab})[t]()}
+/* ===== periodic table ===== */
+let selZ=0,filt='',txt='';
+function ptab(){
+app.innerHTML=`<div class="box"><h2>الجدول الدوري الحديث</h2><p class="muted">اضغط على أي عنصر لترى تفاصيله. ابحث بالاسم أو الرمز، أو اضغط على فئة لإبرازها.</p>
+<div class="row"><input type="search" id="sq" placeholder="ابحث: حديد أو Fe أو 26" style="flex:1"></div>
+<div class="legend">${Object.entries(CATS).map(([k,v])=>`<button class="lg" data-c="${k}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('')}</div>
+<div class="pt-scroll"><div class="pt" id="pt"></div></div><p class="muted">قد تحتاج للتمرير أفقياً على الهاتف.</p></div>
+<div class="box" id="dt"></div>
+<div class="box"><h3 style="color:var(--gold2)">ملاحظات علمية</h3>
+<p class="muted">• يضم الجدول <b>118</b> عنصراً. • المجموعة 3 هنا تضم Sc وY وLu وLr وفق ما رجّحه تقرير مبدئي لـ IUPAC عام 2021، علماً بأن IUPAC لا تفرض شكلاً واحداً للجدول (${srcLink('group3')}).
+• الكتل الذرية من القيم القياسية المقرّبة (${srcLink('ciaaw')})؛ وللعناصر المشعة الاصطناعية تُذكر عدد كتلة أطول نظائرها عمراً.
+• تصنيف الفئات مبسّط لأغراض التعليم، وتختلف بعض المراجع في العناصر الحدّية وفائقة الثقل (${srcLink('pubchem')}).</p></div>`;
+const g=$('#pt');EL.forEach(e=>{const[r,c]=pos(e.z),k=cat(e.z),b=document.createElement('button');b.className='el';b.style.cssText=`grid-row:${r};grid-column:${c};background:${CATS[k][1]}`;b.dataset.z=e.z;b.dataset.k=k;b.title=e.n;b.innerHTML=`<small>${e.z}</small><b>${e.y}</b>`;b.onclick=()=>{selZ=e.z;mark();detail()};g.appendChild(b)});
+$('#sq').oninput=e=>{txt=e.target.value.trim().toLowerCase();mark()};
+document.querySelectorAll('.lg').forEach(b=>b.onclick=()=>{filt=filt==b.dataset.c?'':b.dataset.c;mark()});
+mark();detail()}
+function mark(){document.querySelectorAll('.el').forEach(b=>{const e=EL[b.dataset.z-1];let ok=true;if(filt&&b.dataset.k!=filt)ok=false;if(txt&&!(e.y.toLowerCase()==txt||e.n.includes(txt)||String(e.z)==txt||e.y.toLowerCase().startsWith(txt)))ok=false;b.classList.toggle('dim',!ok);b.classList.toggle('sel',e.z==selZ)});document.querySelectorAll('.lg').forEach(b=>b.classList.toggle('on',b.dataset.c==filt))}
+function detail(){const d=$('#dt');if(!selZ){d.innerHTML='<p class="muted" style="margin:0">اختر عنصراً من الجدول لتظهر تفاصيله هنا.</p>';return}
+const e=EL[selZ-1],k=cat(selZ),[r,c]=pos(selZ),f=r>=9,per=f?(r==9?6:7):r,grp=f?'—':c,syn=selZ>=95||L([43,61],selZ);
+d.innerHTML=`<div class="detail"><div class="big" style="background:${CATS[k][1]}"><span>${e.z}</span><b>${e.y}</b><span>${e.n.split(' ')[0]}</span></div><div><h2>${e.n}</h2><div class="facts">
+<div><small>العدد الذري (البروتونات)</small><b>${e.z}</b></div><div><small>الكتلة الذرية${syn?' (عدد كتلي)':''}</small><b>${e.m}</b></div>
+<div><small>النيوترونات (تقريباً)</small><b>≈ ${Math.round(e.m)-e.z}</b></div><div><small>الفئة</small><b>${CATS[k][0]}</b></div>
+<div><small>الدورة</small><b>${per}</b></div><div><small>المجموعة</small><b>${grp}</b></div></div></div></div>
+<p class="muted" style="margin:12px 0 0">المصدر: ${srcLink('pubchem')} · ${srcLink('ciaaw')}</p>`}
+/* ===== experiments ===== */
+const PH=[['عصير الليمون',2],['الخل',3],['الحليب',6.5],['ماء نقي',7],['صودا الخبز (محلول)',8.5],['مياه البحر',8.5],['حليب المغنيسيا',10.5],['الأمونيا (منظّف)',12]];
+const LIQ=[['زيت نباتي',0.91,'#E0B83A'],['ماء',1.00,'#4FA3E0'],['ماء البحر',1.03,'#2E86C1'],['عسل',1.42,'#C7821A']];
+const OBJ=[['فلين',0.24,'#D7B98E'],['خشب صنوبر',0.5,'#B58B5A'],['ثلج',0.92,'#E3F4FF'],['بلاستيك PET',1.38,'#A5D6A7'],['ألومنيوم',2.70,'#CFD8DC'],['حديد',7.87,'#78909C'],['ذهب',19.3,'#FFD54F']];
+const STOPS=[[1,'#e53935'],[2,'#e53935'],[4,'#b5367f'],[6,'#7e57c2'],[7,'#5c6bc0'],[8,'#3f7fd8'],[9,'#26a69a'],[10,'#43a047'],[12,'#fdd835'],[14,'#fdd835']];
+function phCol(p){for(let i=1;i<STOPS.length;i++)if(p<=STOPS[i][0]){const a=STOPS[i-1],b=STOPS[i],t=(p-a[0])/(b[0]-a[0]),h=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16)),A=h(a[1]),B=h(b[1]);return'rgb('+A.map((v,j)=>Math.round(v+(B[j]-v)*t)).join(',')+')'}return STOPS.at(-1)[1]}
+let exT='ph';
+function extab(){app.innerHTML=`<div class="box"><div class="row" style="margin:0"><button class="chip" data-e="ph">الأحماض والقواعد</button><button class="chip" data-e="de">الكثافة: يطفو أم يغوص؟</button><button class="chip" data-e="st">حالات المادة</button></div></div><div id="ex"></div>`;
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{exT=b.dataset.e;cancelAnimationFrame(anim);({ph:exPh,de:exDe,st:exSt})[exT]()});({ph:exPh,de:exDe,st:exSt})[exT]()}
+function chips(){document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e==exT))}
+function exPh(){chips();$('#ex').innerHTML=`<div class="box"><h2>تجربة: كاشف الكرنب الأحمر وورقة عباد الشمس</h2><p class="muted">اختر مادة وشاهد لون الكاشف ودرجة الـ pH. الألوان توضيحية تقريبية، وقيم pH تقريبية وفق مخطط USGS.</p>
+<div class="row" id="subs">${PH.map((s,i)=>`<button class="chip" data-i="${i}">${s[0]}</button>`).join('')}</div>
+<div class="two"><div><div class="beaker"><div class="liq" id="lq"></div></div></div><div><div id="pr" class="res"></div><div class="phbar"><i id="mk"></i></div><div><span>0 حمضي</span><span>7 متعادل</span><span>14 قاعدي</span></div>
+<div class="res" id="lt"></div></div></div><p class="muted" style="margin:12px 0 0">المصدر: ${srcLink('usgs')}</p></div>`;
+const pick=i=>{const[s,p]=PH[i];$('#lq').style.background=phCol(p);$('#mk').style.left=(p/14*100)+'%';
+$('#pr').innerHTML=`<b>${s}</b><br>pH ≈ ${p} — ${p<7?'مادة حمضية':p>7?'مادة قاعدية':'متعادلة'}`;
+$('#lt').innerHTML=`ورقة عباد الشمس: <b style="color:${p<7?'#ff6b6b':p>7?'#6b9cff':'#b39ddb'}">${p<7?'تتحول إلى الأحمر/الوردي':p>7?'تتحول إلى الأزرق':'لا يتغير لونها'}</b><br><span class="muted">كل وحدة pH تعني تغيراً بمقدار 10 أضعاف في الحموضة.</span>`;
+document.querySelectorAll('#subs .chip').forEach((b,j)=>b.classList.toggle('on',j==i))};
+document.querySelectorAll('#subs .chip').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(3)}
+function exDe(){chips();let li=1,oi=0;$('#ex').innerHTML=`<div class="box"><h2>تجربة: الكثافة</h2><p class="muted">يطفو الجسم إذا كانت كثافته أقل من كثافة السائل، ويغوص إذا كانت أكبر. اختر سائلاً وجسماً ثم اضغط «ألقِ الجسم».</p>
+<div class="two"><div><b>السائل</b><div class="row" id="ll">${LIQ.map((l,i)=>`<button class="chip" data-i="${i}">${l[0]}</button>`).join('')}</div><b>الجسم</b><div class="row" id="oo">${OBJ.map((l,i)=>`<button class="chip" data-i="${i}">${l[0]}</button>`).join('')}</div>
+<button class="btn" id="dr" style="margin-top:10px">ألقِ الجسم</button><div class="res" id="rs">اختر ثم اضغط للتجربة.</div></div>
+<div><div class="beaker"><div class="liq" id="lq"></div><div class="obj" id="ob"></div></div></div></div>
+<p class="muted" style="margin:12px 0 0">قيم الكثافة بوحدة جم/سم³ تقريبية: ${srcLink('crc')} ، وللماء: ${srcLink('nist')}.</p></div>`;
+const rst=()=>{const o=$('#ob');o.style.transition='none';o.style.top='-55px';$('#lq').style.background=LIQ[li][2]+'cc';o.style.background=OBJ[oi][2];o.textContent=OBJ[oi][0].split(' ')[0];$('#rs').textContent=`كثافة ${LIQ[li][0]} = ${LIQ[li][1]} ، وكثافة ${OBJ[oi][0]} = ${OBJ[oi][1]}`;
+document.querySelectorAll('#ll .chip').forEach((b,j)=>b.classList.toggle('on',j==li));document.querySelectorAll('#oo .chip').forEach((b,j)=>b.classList.toggle('on',j==oi))};
+document.querySelectorAll('#ll .chip').forEach(b=>b.onclick=()=>{li=+b.dataset.i;rst()});document.querySelectorAll('#oo .chip').forEach(b=>b.onclick=()=>{oi=+b.dataset.i;rst()});
+$('#dr').onclick=()=>{rst();const o=$('#ob'),dl=LIQ[li][1],dO=OBJ[oi][1],fl=dO<dl;void o.offsetWidth;o.style.transition='top 1.6s cubic-bezier(.3,.7,.4,1)';
+o.style.top=fl?(22-(1-dO/dl)*42)+'px':(250-42-4)+'px';
+$('#rs').innerHTML=fl?`<b style="color:var(--ok)">يطفو</b> لأن كثافته (${dO}) أقل من كثافة السائل (${dl}) ، ويغمر منه نحو ${Math.round(dO/dl*100)}% .`:`<b style="color:var(--no)">يغوص</b> لأن كثافته (${dO}) أكبر من كثافة السائل (${dl}) .`};rst()}
+function exSt(){chips();$('#ex').innerHTML=`<div class="box"><h2>تجربة: حالات المادة للماء</h2><p class="muted">حرّك المؤشر لتغيير درجة الحرارة عند الضغط الجوي المعتاد، وراقب حركة الجزيئات. يتجمد الماء عند 0°م ويغلي عند 100°م.</p>
+<div class="temp" id="tv"></div><input type="range" id="tr" min="-20" max="120" value="20"><div class="res" id="sr2"></div><canvas id="cv" width="420" height="170"></canvas><p class="muted" style="margin:6px 0 0">المصدر: ${srcLink('nist')}</p></div>`;
+const cv=$('#cv'),cx=cv.getContext('2d'),P=[];for(let i=0;i<48;i++)P.push({x:20+(i%12)*32,y:30+Math.floor(i/12)*30,vx:Math.random()*2-1,vy:Math.random()*2-1});let T=20;
+const st=()=>T<0?['صلب (جليد)','#8EC9FF',0]:T==0?['انصهار/تجمّد','#BFE3FF',0.3]:T<100?['سائل (ماء)','#4FA3E0',1]:T==100?['غليان/تكثف','#D0E6F5',2]:['غاز (بخار الماء)','#E8E8E8',3];
+const upd=()=>{T=+$('#tr').value;const s=st();$('#tv').textContent=T+' °م';$('#sr2').innerHTML=`الحالة: <b style="color:${s[1]}">${s[0]}</b>`};
+$('#tr').oninput=upd;upd();
+(function loop(){const s=st()[2],W=420,H=170;cx.clearRect(0,0,W,H);cx.fillStyle=st()[1];
+P.forEach((p,i)=>{if(s==0){const gx=20+(i%12)*32,gy=30+Math.floor(i/12)*30;p.x=gx+(Math.random()-.5)*3;p.y=gy+(Math.random()-.5)*3}
+else{const sp=s==1?1.1:s==2?1.8:3.2;p.x+=p.vx*sp;p.y+=p.vy*sp;const top=s==1?55:6;if(p.x<6||p.x>W-6)p.vx*=-1;if(p.y<top||p.y>H-6){p.vy*=-1;if(p.y<top)p.y=top+1}if(Math.random()<.05){p.vx=Math.random()*2-1;p.vy=Math.random()*2-1}}
+cx.beginPath();cx.arc(p.x,p.y,6,0,7);cx.fill()});anim=requestAnimationFrame(loop)})()}
+/* ===== question bank ===== */
+const BR={ph:'فيزياء',ch:'كيمياء',bi:'أحياء',ea:'الأرض والفضاء'},BL={...BR,pt:'الجدول الدوري'};
+const BANK=[
+['ph','ما وحدة قياس القوة في النظام الدولي؟','النيوتن','الجول|الواط|الباسكال','القوة تُقاس بالنيوتن (N)، أما الجول فللطاقة والشغل، والواط للقدرة، والباسكال للضغط.','openP'],
+['ph','ما وحدة قياس الطاقة والشغل؟','الجول','النيوتن|الأمبير|الفولت','الشغل والطاقة يُقاسان بالجول (J).','openP'],
+['ph','بأي وحدة يُقاس التيار الكهربائي؟','الأمبير','الفولت|الأوم|الواط','شدة التيار تُقاس بالأمبير (A).','openP'],
+['ph','ما وحدة قياس المقاومة الكهربائية؟','الأوم','الفولت|الأمبير|الجول','المقاومة تُقاس بالأوم (Ω).','openP'],
+['ph','ما وحدة قياس فرق الجهد الكهربائي؟','الفولت','الأوم|النيوتن|الهرتز','فرق الجهد يُقاس بالفولت (V).','openP'],
+['ph','ما صيغة قانون نيوتن الثاني؟','القوة = الكتلة × التسارع','القوة = الكتلة ÷ التسارع|القوة = الكتلة + التسارع|القوة = التسارع ÷ الكتلة','F = m × a: القوة المحصلة تساوي الكتلة مضروبة في التسارع.','openP'],
+['ph','تُحسب السرعة المتوسطة بقسمة:','المسافة على الزمن','الزمن على المسافة|المسافة مضروبة في الزمن|الكتلة على الحجم','السرعة = المسافة ÷ الزمن.','openP'],
+['ph','تبلغ سرعة الضوء في الفراغ تقريباً:','300,000 كم/ث','340 م/ث|30,000 كم/ث|3,000 كم/ث','سرعة الضوء في الفراغ نحو 3×10⁸ م/ث، أي نحو 300 ألف كم في الثانية.','openP'],
+['ph','أي طاقة يمتلكها الجسم بسبب حركته؟','الطاقة الحركية','طاقة الوضع|الطاقة الكيميائية|الطاقة النووية','الطاقة الحركية = ½ × الكتلة × السرعة².','openP'],
+['ph','أي وسط لا ينتقل فيه الصوت؟','الفراغ','الماء|الهواء|الحديد','الصوت موجة ميكانيكية تحتاج وسطاً مادياً، فلا ينتقل في الفراغ.','openP'],
+['ph','يبلغ تسارع الجاذبية الأرضية قرب السطح تقريباً:','9.8 م/ث²','1.6 م/ث²|98 م/ث²|0.98 م/ث²','قيمته نحو 9.8 م/ث² على سطح الأرض.','openP'],
+['ph','ماذا يحدث لشعاع الضوء حين ينتقل من الهواء إلى الماء بزاوية؟','ينكسر ويتغير اتجاهه','يختفي|يتحول إلى صوت|يتوقف تماماً','يتغير اتجاه الضوء عند انتقاله بين وسطين مختلفين، وتسمى الظاهرة الانكسار.','openP'],
+['ph','أي المواد التالية موصل جيد للكهرباء؟','النحاس','المطاط|الخشب الجاف|البلاستيك','الفلزات كالنحاس موصلة جيدة، والمطاط والبلاستيك عازلة.','openP'],
+['ph','قوة الاحتكاك:','تعيق حركة سطحين متلامسين','تجذب الأجسام نحو الأرض|تسرّع الجسم دائماً|تنتج الضوء','الاحتكاك قوة تقاوم الانزلاق بين سطحين متلامسين.','openP'],
+['ph','وفق قانون نيوتن الأول، يبقى الجسم الساكن ساكناً ما لم:','تؤثر عليه قوة محصلة','يزداد حجمه|يتغير لونه|يقل وزنه','الجسم يحافظ على حالته الحركية ما لم تؤثر عليه قوة خارجية محصلة (قانون القصور).','openP'],
+['ph','المصباح المتوهج الموصول بالكهرباء يحوّل الطاقة الكهربائية أساساً إلى:','ضوئية وحرارية','ميكانيكية فقط|كيميائية فقط|نووية','يتوهج سلك المصباح فيعطي ضوءاً وحرارة، ومعظم طاقته يضيع حرارة.','openP'],
+['ph','وحدة قياس القدرة هي:','الواط','الجول|النيوتن|الأوم','القدرة = الشغل ÷ الزمن، وتُقاس بالواط (W).','openP'],
+['ph','يطفو الجسم على سطح السائل إذا كانت كثافته:','أقل من كثافة السائل','أكبر من كثافة السائل|مساوية لكتلته|بلا تأثير','الجسم الأقل كثافة من السائل يطفو والأكبر كثافة يغوص.','nist'],
+['ch','ما الرمز الكيميائي للذهب؟','Au','Ag|Go|Gd','رمز الذهب Au من الاسم اللاتيني Aurum.','pubchem'],
+['ch','ما الصيغة الكيميائية للماء؟','H₂O','CO₂|O₂|NaCl','جزيء الماء من ذرتي هيدروجين وذرة أكسجين.','openC'],
+['ch','ما شحنة البروتون؟','موجبة','سالبة|متعادلة|متغيرة','البروتون موجب الشحنة، والإلكترون سالب، والنيوترون متعادل.','openC'],
+['ch','أين توجد البروتونات والنيوترونات في الذرة؟','في النواة','في المدارات حول النواة|خارج الذرة|في الإلكترونات','النواة تضم البروتونات والنيوترونات، وتدور الإلكترونات حولها.','openC'],
+['ch','العدد الذري لعنصر يساوي عدد:','البروتونات في ذرته','النيوترونات|الجزيئات|المدارات','العدد الذري = عدد البروتونات، وهو يحدد هوية العنصر.','iupac'],
+['ch','ما الاسم الكيميائي لملح الطعام؟','كلوريد الصوديوم','كربونات الكالسيوم|كبريتات النحاس|هيدروكسيد الصوديوم','ملح الطعام NaCl، من الصوديوم والكلور.','openC'],
+['ch','ذوبان السكر في الماء يُعد تغيراً:','فيزيائياً','كيميائياً|نووياً|لا يعد تغيراً','لا تتكون مادة جديدة عند الذوبان، ويمكن استعادة السكر بتبخير الماء.','openC'],
+['ch','صدأ الحديد يُعد تغيراً:','كيميائياً','فيزيائياً|في الحالة فقط|لا تغير','يتفاعل الحديد مع الأكسجين والماء فتتكون مادة جديدة هي الصدأ.','openC'],
+['ch','ماء مذاب فيه ملح هو:','محلول (خليط متجانس)','عنصر|مركب نقي|معلق','المحلول خليط متجانس تذوب فيه المادة المذابة في المذيب.','openC'],
+['ch','أي مما يلي غاز نبيل؟','الأرجون','الأكسجين|الكلور|النيتروجين','الأرجون من المجموعة 18 (الغازات النبيلة).','iupac'],
+['ch','الغازات النبيلة تتميز بأنها:','قليلة التفاعل (خاملة غالباً)','شديدة التفاعل|فلزات|سوائل دائماً','تراكيبها الإلكترونية مستقرة، لذا تتفاعل قليلاً.','openC'],
+['ch','ما قيمة pH المحلول المتعادل (عند 25°م)؟','7','1|10|14','قيمة 7 متعادلة، وأقل منها حمضية وأكثر منها قاعدية.','usgs'],
+['ch','الحمض الموجود طبيعياً في الليمون هو حمض:','الستريك (الليمونيك)','الهيدروكلوريك|الكبريتيك|النيتريك','عصير الليمون غني بحمض الستريك، وpH عصير الليمون نحو 2.','usgs'],
+['ch','عند تسخين مادة تزداد في العادة:','الطاقة الحركية لجزيئاتها','كتلة ذراتها|عدد بروتوناتها|شحنة نواها','التسخين يزيد متوسط الطاقة الحركية للجسيمات.','openC'],
+['ch','أخف العناصر وأكثرها وفرة في الكون هو:','الهيدروجين','الهيليوم|الأكسجين|الكربون','الهيدروجين عدده الذري 1.','pubchem'],
+['ch','إضافة إلى الصلب والسائل والغاز، تُعد حالة رابعة للمادة:','البلازما','الهلام|الرغوة|البخار','البلازما غاز متأيّن، وتوجد في النجوم ومصابيح النيون.','openC'],
+['ch','أي عنصر من اللافلزات؟','الكبريت','الحديد|النحاس|الصوديوم','الكبريت لافلز أصفر هش، بينما الحديد والنحاس والصوديوم فلزات.','pubchem'],
+['ch','يُسمى التفاعل الذي يعطي طاقة حرارية للمحيط:','طارد للحرارة','ماص للحرارة|متعادل|عكسي دائماً','التفاعل الطارد يحرر حرارة كالاحتراق.','openC'],
+['ch','أي مادة محلولها حمضي؟','الخل','صودا الخبز|الصابون|الأمونيا','الخل pH نحو 3 (حمضي)، وصودا الخبز والصابون والأمونيا قاعدية.','usgs'],
+['ch','ما رمز عنصر الصوديوم؟','Na','So|S|Sd','Na من الاسم اللاتيني Natrium.','pubchem'],
+['bi','ما الوحدة الأساسية في بناء الكائنات الحية؟','الخلية','النسيج|العضو|الجهاز','كل الكائنات الحية مكوّنة من خلية أو أكثر.','openB'],
+['bi','أي عضية تُسمّى «محطة الطاقة» في الخلية؟','الميتوكوندريا','النواة|الريبوسوم|الفجوة','تنتج الميتوكوندريا معظم ATP (طاقة الخلية).','openB'],
+['bi','تصنع النباتات غذاءها بعملية:','البناء الضوئي','الهضم|الإخراج|التخمر','باستخدام الضوء وثاني أكسيد الكربون والماء، وينتج الجلوكوز والأكسجين.','openB'],
+['bi','الصبغة الخضراء التي تمتص الضوء في النباتات:','الكلوروفيل','الهيموجلوبين|الميلانين|الكيراتين','الكلوروفيل في البلاستيدات الخضراء يمتص الضوء للبناء الضوئي.','openB'],
+['bi','أي غاز يمتصه النبات في البناء الضوئي؟','ثاني أكسيد الكربون','الأكسجين|النيتروجين|الهيدروجين','يمتص النبات CO₂ ويطلق الأكسجين.','openB'],
+['bi','ما العضو المسؤول عن ضخ الدم؟','القلب','الكبد|الكلى|المعدة','القلب عضلة تضخ الدم إلى أنحاء الجسم.','medline'],
+['bi','أين يحدث تبادل الغازات في الرئتين؟','الحويصلات الهوائية','القصبة الهوائية|الحنجرة|الأنف','عبر جدران الحويصلات الرقيقة ينتقل الأكسجين إلى الدم ويخرج CO₂.','medline'],
+['bi','أي عضو يرشّح الدم ويكوّن البول؟','الكلى','الكبد|الطحال|البنكرياس','الكلى تزيل الفضلات والماء الزائد من الدم.','medline'],
+['bi','يبدأ هضم النشويات في:','الفم','المعدة|الأمعاء الغليظة|المريء','إنزيم الأميليز في اللعاب يبدأ تفكيك النشا.','medline'],
+['bi','أكبر أعضاء الجسم مساحةً هو:','الجلد','الكبد|الرئتان|القلب','الجلد يغطي الجسم ويحميه وينظم حرارته.','medline'],
+['bi','كم عدد عظام جسم الإنسان البالغ؟','206','150|300|106','الهيكل العظمي للبالغ يضم 206 عظمة تقريباً.','medline'],
+['bi','أي مما يلي يحمل المعلومات الوراثية؟','الحمض النووي DNA','الجلوكوز|الدهون|الماء','الـ DNA يخزن الشفرة الوراثية للكائن الحي.','openB'],
+['bi','أي كائن يصنع غذاءه بنفسه؟','النبات الأخضر','الأسد|الفطر|الإنسان','النباتات الخضراء منتجات في السلسلة الغذائية.','openB'],
+['bi','أي حيوان من الفقاريات؟','الضفدع','العنكبوت|النحلة|الأخطبوط','الفقاريات لها عمود فقري: أسماك وبرمائيات وزواحف وطيور وثدييات.','openB'],
+['bi','وظيفة الجذر في النبات:','امتصاص الماء والأملاح وتثبيت النبات','صنع الغذاء|إنتاج البذور|التكاثر','الجذور تثبّت النبات وتمتص الماء والأملاح.','openB'],
+['bi','وظيفة خلايا الدم الحمراء:','نقل الأكسجين','محاربة الجراثيم|تجلط الدم|إفراز الهرمونات','تحمل الهيموجلوبين الذي يربط الأكسجين.','medline'],
+['bi','أي فيتامين يصنعه الجلد بتأثير أشعة الشمس؟','فيتامين D','فيتامين C|فيتامين A|فيتامين K','التعرض المعتدل للشمس يساعد الجلد على تكوين فيتامين D.','medline'],
+['bi','الحيوان الذي يتغذى على النباتات فقط يسمى:','عاشباً','لاحماً|قارتاً|محلّلاً','العاشب كالأرنب والبقرة، واللاحم كالأسد.','openB'],
+['ea','كم عدد كواكب المجموعة الشمسية؟','8','7|9|10','تضم 8 كواكب وخمسة كواكب قزمة معترف بها.','nasa'],
+['ea','ما أقرب كوكب إلى الشمس؟','عطارد','الزهرة|الأرض|المريخ','عطارد أول الكواكب بعداً عن الشمس.','nasa'],
+['ea','ما أكبر كواكب المجموعة الشمسية؟','المشتري','زحل|الأرض|نبتون','المشتري عملاق غازي ومعظمه هيدروجين وهيليوم.','nasa'],
+['ea','أي كوكب يُعرف بالكوكب الأحمر؟','المريخ','الزهرة|عطارد|زحل','سطح المريخ غني بأكاسيد الحديد فيبدو أحمر.','nasa'],
+['ea','أي زوج هو العملاقان الغازيان؟','المشتري وزحل','الأرض والمريخ|عطارد والزهرة|أورانوس ونبتون','أما أورانوس ونبتون فتصنفهما ناسا عملاقين جليديين.','nasa'],
+['ea','يصنَّف بلوتو حالياً:','كوكباً قزماً','كوكباً صخرياً|نجماً|قمراً','أعيد تصنيفه عام 2006 كوكباً قزماً.','nasa'],
+['ea','أي مجموعة تضم الكواكب الصخرية؟','عطارد والزهرة والأرض والمريخ','المشتري وزحل|أورانوس ونبتون|الأرض والمشتري','الكواكب الداخلية الأربعة صخرية ذات أسطح صلبة.','nasa'],
+['ea','سبب تعاقب الليل والنهار:','دوران الأرض حول محورها','دوران الأرض حول الشمس|دوران القمر حول الأرض|ابتعاد الأرض عن الشمس','الأرض تكمل دورة حول محورها كل نحو 24 ساعة.','openA'],
+['ea','سبب حدوث الفصول الأربعة:','ميل محور دوران الأرض','تغير بعد الأرض عن الشمس فقط|دوران القمر|حركة الرياح','محور الأرض مائل نحو 23.5° فتتغير كمية ضوء الشمس عبر السنة.','openA'],
+['ea','يحدث الكسوف الشمسي عندما:','يمر القمر بين الأرض والشمس','تمر الأرض بين القمر والشمس|تمر الشمس بين الأرض والقمر|يختفي القمر','يحجب القمر ضوء الشمس عن منطقة على الأرض.','openA'],
+['ea','يستغرق القمر نحو كم يوماً لإكمال دورة الأطوار (من هلال لهلال)؟','29.5 يوماً','7 أيام|365 يوماً|12 يوماً','الشهر القمري الاقتراني نحو 29.5 يوماً.','openA'],
+['ea','أهم مصدر للطاقة على سطح الأرض هو:','الشمس','القمر|باطن الأرض|الرياح فقط','الشمس تمنح الأرض الضوء والحرارة وتقود الطقس والمناخ.','openA'],
+['ea','العملية التي يتحول فيها بخار الماء إلى قطرات تكوّن السحب هي:','التكثف','التبخر|الهطول|الترشيح','التبخر يرفع بخار الماء، ثم يبرد فيتكثف.','usgswc'],
+['ea','العملية التي يتحول فيها الماء السائل إلى بخار بالحرارة:','التبخر','التكثف|التجمد|الانصهار','أشعة الشمس تبخّر ماء البحار والأنهار.','usgswc'],
+['ea','أي مصدر طاقة متجدد؟','الرياح','الفحم|النفط|الغاز الطبيعي','الرياح والشمس والمياه متجددة، والوقود الأحفوري غير متجدد.','eia'],
+['ea','أي مصدر طاقة غير متجدد؟','الفحم','الشمس|الرياح|الطاقة المائية','الفحم وقود أحفوري يتكوّن عبر ملايين السنين.','eia'],
+['ea','أي غاز يزداد في الجو ويسهم في الاحتباس الحراري؟','ثاني أكسيد الكربون','الأرجون|الهيليوم|النيون','ينتج CO₂ من حرق الوقود الأحفوري ويحبس الحرارة.','climate'],
+['ea','تتم الأرض دورتها حول الشمس في نحو:','365 يوماً','30 يوماً|24 ساعة|7 أيام','هذه هي السنة الشمسية.','openA'],
+['ea','أي نجم يقع في مركز مجموعتنا الشمسية؟','الشمس','القمر|المريخ|الزهرة','الشمس نجم، وتدور حولها الكواكب.','nasa']
+].map(a=>({b:a[0],q:a[1],a:a[2],w:a[3].split('|'),e:a[4],s:a[5]}));
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=x=>String(Math.round(x*100)/100);
+const COMMON=[...Array(36).keys()].map(i=>i+1).concat([47,50,53,54,56,74,78,79,80,82,92]);
+function mkPT(){const e=EL[R(COMMON)-1],oth=n=>shuf(COMMON.map(z=>EL[z-1]).filter(x=>x.z!=e.z)).slice(0,n),t=Math.floor(Math.random()*4);
+const base=`${e.n} (${e.y}): عدده الذري ${e.z}، وكتلته الذرية ${e.m}، وفئته ${CATS[cat(e.z)][0]}.`;
+if(t==0)return{b:'pt',q:`ما رمز عنصر «${e.n}»؟`,a:e.y,o:shuf([e.y,...oth(3).map(x=>x.y)]),e:base,s:'pubchem'};
+if(t==1)return{b:'pt',q:`أي عنصر رمزه «${e.y}»؟`,a:e.n,o:shuf([e.n,...oth(3).map(x=>x.n)]),e:base,s:'pubchem'};
+if(t==2){const s=new Set([e.z]);while(s.size<4){const v=e.z+Math.floor(Math.random()*9)-4;if(v>0&&v<119)s.add(v)}return{b:'pt',q:`ما العدد الذري لعنصر «${e.n}»؟`,a:String(e.z),o:shuf([...s].map(String)),e:base,s:'iupac'}}
+const ks=shuf(Object.keys(CATS).filter(k=>k!=cat(e.z))).slice(0,3).map(k=>CATS[k][0]),a=CATS[cat(e.z)][0];return{b:'pt',q:`إلى أي فئة ينتمي عنصر «${e.n}»؟`,a,o:shuf([a,...ks]),e:base,s:'pubchem'}}
+const fromB=x=>({b:x.b,q:x.q,a:x.a,o:shuf([x.a,...x.w]),e:x.e,s:x.s});
+/* ===== quiz ===== */
+let qb='all';
+function qztab(){app.innerHTML=`<div class="box"><h2>تحدي العلوم</h2><p class="muted">${BANK.length}+ سؤال في الفيزياء والكيمياء والأحياء وعلوم الأرض والفضاء، إضافة إلى أسئلة لا تنتهي عن الجدول الدوري. اختر المجال ثم ابدأ 10 أسئلة.</p>
+<div class="row" id="qc">${[['all','الكل'],...Object.entries(BL)].map(([k,v])=>`<button class="chip" data-k="${k}">${v}</button>`).join('')}</div><p id="bs"></p><button class="btn" id="go">ابدأ التحدي</button></div>`;
+const bs=()=>{let b=0;try{b=+localStorage.getItem('celia_sci_best_'+qb)||0}catch(e){}$('#bs').innerHTML=`أفضل نتيجة لك في هذا المجال: <b style="color:var(--gold2)">${b}/10</b>`;document.querySelectorAll('#qc .chip').forEach(c=>c.classList.toggle('on',c.dataset.k==qb))};
+document.querySelectorAll('#qc .chip').forEach(c=>c.onclick=()=>{qb=c.dataset.k;bs()});bs();
+$('#go').onclick=()=>{let L=[];if(qb=='pt')for(let i=0;i<10;i++)L.push(mkPT());else if(qb=='all'){L=shuf(BANK).slice(0,7).map(fromB);for(let i=0;i<3;i++)L.push(mkPT())}else L=shuf(BANK.filter(x=>x.b==qb)).slice(0,10).map(fromB);run(shuf(L),0,0)}}
+function run(L,n,sc){if(n==L.length){try{const k='celia_sci_best_'+qb;if(sc>(+localStorage.getItem(k)||0))localStorage.setItem(k,sc)}catch(e){}
+app.innerHTML=`<div class="box" style="text-align:center"><h2>انتهى التحدي</h2><p style="font-size:2.4rem;margin:8px 0;color:var(--gold2)" class="q">${sc} / ${L.length}</p><p>${sc>=9?'ممتاز! عالِم صغير حقاً.':sc>=6?'جيد جداً، واصل التدريب.':'محاولة جيدة، راجع الأنشطة والمصادر وأعد المحاولة.'}</p><button class="btn" id="ag">اختيار مجال آخر</button></div>`;$('#ag').onclick=qztab;return}
+const Q=L[n];app.innerHTML=`<div class="box"><div class="muted">${BL[Q.b]} · السؤال ${n+1} من ${L.length} · النقاط ${sc}</div><div class="bar"><i style="width:${n/L.length*100}%"></i></div><div class="q">${Q.q}</div><div>${Q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="fb"></div></div>`;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=Q.o[b.dataset.i]==Q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(Q.o[x.dataset.i]==Q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+$('#fb').innerHTML=`<div class="res"><b style="color:${ok?'var(--ok)':'var(--no)'}">${ok?'إجابة صحيحة!':'الإجابة الصحيحة: '+Q.a}</b><br>${Q.e}<br><span class="muted">المصدر: ${srcLink(Q.s)}</span></div><button class="btn" id="nx" style="margin-top:12px">${n==L.length-1?'عرض النتيجة':'السؤال التالي'}</button>`;$('#nx').onclick=()=>run(L,n+1,sc+(ok?1:0))})}
+/* ===== problems ===== */
+const PRB=[
+()=>{const t=R([2,3,4,5]),v=R([20,30,40,60,80]),d=v*t;return{b:'ph',q:`تقطع سيارة ${d} كم في ${t} ساعات بسرعة ثابتة. ما سرعتها؟`,a:v,u:'كم/ساعة',f:'السرعة = المسافة ÷ الزمن',st:`${d} ÷ ${t} = ${v}`,w:[d*t,d+t,d-t],s:'openP'}},
+()=>{const t=R([2,3,4,5]),v=R([20,30,50,60]),d=v*t;return{b:'ph',q:`مسافة ${d} كم تُقطع بسرعة ${v} كم/ساعة. كم ساعة تلزم؟`,a:t,u:'ساعة',f:'الزمن = المسافة ÷ السرعة',st:`${d} ÷ ${v} = ${t}`,w:[d*v,d-v,t*2],s:'openP'}},
+()=>{const p=R([2,3,5,8]),V=R([10,20,25,50]),m=p*V;return{b:'ph',q:`كتلة قطعة معدنية ${m} جم وحجمها ${V} سم³. ما كثافتها؟`,a:p,u:'جم/سم³',f:'الكثافة = الكتلة ÷ الحجم',st:`${m} ÷ ${V} = ${p}`,w:[m*V,V/m,m+V],s:'crc'}},
+()=>{const m=R([2,5,10,20]),a=R([2,3,4,5]);return{b:'ph',q:`تؤثر قوة محصلة على جسم كتلته ${m} كجم فيتسارع ${a} م/ث². ما مقدار القوة؟`,a:m*a,u:'نيوتن',f:'القوة = الكتلة × التسارع (F = m × a)',st:`${m} × ${a} = ${m*a}`,w:[m+a,m/a,m*a*2],s:'openP'}},
+()=>{const F=R([10,20,50,100]),d=R([2,3,5,10]);return{b:'ph',q:`تدفع صندوقاً بقوة ${F} نيوتن مسافة ${d} م في اتجاه القوة. ما الشغل المبذول؟`,a:F*d,u:'جول',f:'الشغل = القوة × المسافة',st:`${F} × ${d} = ${F*d}`,w:[F+d,F/d,F*d*2],s:'openP'}},
+()=>{const r=R([2,3,4,6]),I=R([1,2,3,4,5]),V=I*r;return R([0,1])?{b:'ph',q:`مقاومة ${r} أوم موصولة بمصدر جهده ${V} فولت. ما شدة التيار؟`,a:I,u:'أمبير',f:'التيار = الجهد ÷ المقاومة (I = V ÷ R)',st:`${V} ÷ ${r} = ${I}`,w:[V*r,V+r,r/V],s:'openP'}:{b:'ph',q:`يمر تيار ${I} أمبير في مقاومة ${r} أوم. ما فرق الجهد بين طرفيها؟`,a:V,u:'فولت',f:'فرق الجهد = التيار × المقاومة (V = I × R)',st:`${I} × ${r} = ${V}`,w:[I+r,I/r,V*2],s:'openP'}},
+()=>{const P=R([10,25,50,100]),A=R([2,4,5,10]),F=P*A;return{b:'ph',q:`تؤثر قوة ${F} نيوتن على مساحة ${A} م². ما الضغط؟`,a:P,u:'باسكال',f:'الضغط = القوة ÷ المساحة',st:`${F} ÷ ${A} = ${P}`,w:[F*A,F+A,P*2],s:'openP'}},
+()=>{const m=R([2,4,6,10]),v=R([2,3,4,5]),k=.5*m*v*v;return{b:'ph',q:`جسم كتلته ${m} كجم يتحرك بسرعة ${v} م/ث. ما طاقته الحركية؟`,a:k,u:'جول',f:'الطاقة الحركية = ½ × الكتلة × السرعة²',st:`½ × ${m} × ${v}² = ${k}`,w:[m*v*v,m*v,.5*m*v],s:'openP'}},
+()=>{const v=R([18,36,54,72,108]);return{b:'ph',q:`حوّل ${v} كم/ساعة إلى م/ث.`,a:v/3.6,u:'م/ث',f:'للتحويل من كم/س إلى م/ث نقسم على 3.6',st:`${v} ÷ 3.6 = ${fmt(v/3.6)}`,w:[v*3.6,v/36,v/6],s:'openP'}},
+()=>{const c=R([0,10,20,30,40,100]),f=c*9/5+32;return{b:'ph',q:`حوّل ${c}°م إلى درجات فهرنهايت.`,a:f,u:'°ف',f:'ف = م × 9/5 + 32',st:`${c} × 9/5 + 32 = ${f}`,w:[c*9/5,c+32,(c+32)*5/9],s:'openP'}},
+()=>{const n=R([['الكربون',6,12],['الأكسجين',8,16],['الصوديوم',11,23],['الألومنيوم',13,27],['الكالسيوم',20,40],['الحديد',26,56],['اليورانيوم',92,238]]);return{b:'ch',q:`ذرة ${n[0]} عددها الذري ${n[1]} وعددها الكتلي ${n[2]}. كم نيوتروناً فيها؟`,a:n[2]-n[1],u:'نيوترون',f:'عدد النيوترونات = العدد الكتلي − العدد الذري',st:`${n[2]} − ${n[1]} = ${n[2]-n[1]}`,w:[n[2]+n[1],n[1],n[2]],s:'openC'}},
+()=>{const e=R([['الكربون',12],['المغنيسيوم',24],['الألومنيوم',27],['الكبريت',32],['الكالسيوم',40],['الحديد',56]]),k=R([.5,1,2,3,5]),m=e[1]*k;return{b:'ch',q:`كم مولاً في ${m} جم من ${e[0]}؟ (الكتلة المولية ${e[1]} جم/مول)`,a:k,u:'مول',f:'عدد المولات = الكتلة ÷ الكتلة المولية',st:`${m} ÷ ${e[1]} = ${k}`,w:[m*e[1],e[1]/m,k*2],s:'openC'}},
+()=>{const p=R([5,10,20,25]),S=R([100,200,400]),s=p*S/100;return{b:'ch',q:`أُذيب ${s} جم من الملح في محلول كتلته الكلية ${S} جم. ما النسبة المئوية الكتلية للملح؟`,a:p,u:'%',f:'النسبة المئوية = كتلة المذاب ÷ كتلة المحلول × 100',st:`${s} ÷ ${S} × 100 = ${p}`,w:[s,100-p,p*2],s:'openC'}},
+()=>{const b=R([17,18,19,20,21,22]);return{b:'bi',q:`عدّ طالب نبضه فوجد ${b} نبضة في 15 ثانية. كم نبضة في الدقيقة؟`,a:b*4,u:'نبضة/دقيقة',f:'النبضات في الدقيقة = النبضات في 15 ثانية × 4',st:`${b} × 4 = ${b*4}`,w:[b*2,b*3,b*6],s:'medline'}}];
+let pf='all',pst={n:0,ok:0};
+function prtab(){pst={n:0,ok:0};app.innerHTML=`<div class="box"><h2>مسائل علمية متجددة</h2><p class="muted">أرقام جديدة في كل مرة: السرعة والكثافة والقوة والشغل والكهرباء والضغط والطاقة والمول والنسب المئوية وغيرها. اطلع على القانون ثم اختر الحل الصحيح.</p>
+<div class="row" id="pc">${[['all','الكل'],['ph','فيزياء'],['ch','كيمياء'],['bi','أحياء']].map(([k,v])=>`<button class="chip" data-k="${k}">${v}</button>`).join('')}</div></div><div id="pp"></div>`;
+document.querySelectorAll('#pc .chip').forEach(c=>c.onclick=()=>{pf=c.dataset.k;nextP()});nextP()}
+function nextP(){document.querySelectorAll('#pc .chip').forEach(c=>c.classList.toggle('on',c.dataset.k==pf));
+let p;do{p=R(PRB)()}while(pf!='all'&&p.b!=pf);const set=new Set([fmt(p.a)]),ws=[];p.w.forEach(x=>{const y=fmt(x);if(x>0&&!set.has(y)){set.add(y);ws.push(x)}});let k=1;while(ws.length<3){const x=p.a+k*(p.a>=10?Math.max(1,Math.round(p.a/5)):1);k++;const y=fmt(x);if(!set.has(y)){set.add(y);ws.push(x)}}
+const o=shuf([p.a,...ws.slice(0,3)]);
+$('#pp').innerHTML=`<div class="box"><div class="muted">${BR[p.b]} · محلولة ${pst.ok} من ${pst.n}</div><div class="q">${p.q}</div><button class="chip" id="hn">أظهر القانون</button><div class="res" id="hb" style="display:none">${p.f}</div><div style="margin-top:12px">${o.map((x,i)=>`<button class="opt" data-i="${i}">${fmt(x)} ${p.u}</button>`).join('')}</div><div id="pf"></div></div>`;
+$('#hn').onclick=()=>{$('#hb').style.display='block'};
+document.querySelectorAll('#pp .opt').forEach(b=>b.onclick=()=>{const ok=fmt(o[b.dataset.i])==fmt(p.a);pst.n++;if(ok)pst.ok++;document.querySelectorAll('#pp .opt').forEach(x=>{x.disabled=true;if(fmt(o[x.dataset.i])==fmt(p.a))x.classList.add('ok')});if(!ok)b.classList.add('no');
+$('#pf').innerHTML=`<div class="res"><b style="color:${ok?'var(--ok)':'var(--no)'}">${ok?'أحسنت!':'الإجابة الصحيحة: '+fmt(p.a)+' '+p.u}</b><br>القانون: ${p.f}<br>الحل: ${p.st} ${p.u}<br><span class="muted">المصدر: ${srcLink(p.s)}</span></div><button class="btn" id="np" style="margin-top:12px">مسألة جديدة</button>`;$('#np').onclick=nextP})}
+/* ===== activities ===== */
+const SORT=[
+{t:'موصل أم عازل للكهرباء؟',A:['موصل',['نحاس','حديد','ألومنيوم','ذهب','ماء مالح','جرافيت']],B:['عازل',['خشب جاف','بلاستيك','زجاج','مطاط','قماش','ورق']],s:'openP'},
+{t:'طاقة متجددة أم غير متجددة؟',A:['متجددة',['الشمس','الرياح','الكتلة الحيوية','الطاقة الحرارية الأرضية','الطاقة الكهرومائية']],B:['غير متجددة',['الفحم','النفط','الغاز الطبيعي','اليورانيوم (الوقود النووي)']],s:'eia'},
+{t:'فقاريات أم لافقاريات؟',A:['فقاريات',['أسد','سمكة','ضفدع','ثعبان','نسر','حصان']],B:['لافقاريات',['فراشة','دودة الأرض','عنكبوت','أخطبوط','قنديل بحر','نحلة']],s:'openB'},
+{t:'فلز أم لافلز؟',A:['فلزات',['حديد','نحاس','ذهب','ألومنيوم','صوديوم','زنك']],B:['لافلزات',['كربون','كبريت','أكسجين','نيتروجين','فوسفور','كلور']],s:'pubchem'},
+{t:'كوكب صخري أم عملاق؟',A:['صخري',['عطارد','الزهرة','الأرض','المريخ']],B:['عملاق',['المشتري','زحل','أورانوس','نبتون']],s:'nasa'},
+{t:'تغير فيزيائي أم كيميائي؟',A:['فيزيائي',['ذوبان الثلج','تمزيق ورقة','غليان الماء','تكسّر الزجاج','ذوبان السكر في الماء']],B:['كيميائي',['صدأ الحديد','احتراق الخشب','تعفن الفاكهة','خَبز الكعكة','تفاعل الصودا مع الخل']],s:'openC'}];
+const ORD=[
+{t:'ترتيب مراحل دورة الماء',i:['التبخر','التكثف وتكوّن السحب','الهطول (مطر أو ثلج)','الجريان والتجمع في الأنهار والبحار'],s:'usgswc'},
+{t:'ترتيب مراحل حياة الفراشة',i:['بيضة','يرقة','عذراء (شرنقة)','فراشة بالغة'],s:'openB'},
+{t:'ترتيب الكواكب من الأقرب للشمس',i:['عطارد','الزهرة','الأرض','المريخ','المشتري','زحل','أورانوس','نبتون'],s:'nasa'},
+{t:'مسار الطعام في الجهاز الهضمي',i:['الفم','المريء','المعدة','الأمعاء الدقيقة','الأمعاء الغليظة'],s:'medline'},
+{t:'مستويات التنظيم في الكائن الحي',i:['خلية','نسيج','عضو','جهاز','كائن حي'],s:'openB'}];
+const MAT=[
+{t:'أعضاء الجسم ووظائفها',p:[['القلب','ضخ الدم'],['الرئتان','تبادل الغازات'],['المعدة','هضم الطعام'],['الكلى','ترشيح الدم'],['الدماغ','التحكم والتنسيق'],['العظام','الدعامة والحماية']],s:'medline'},
+{t:'أجزاء النبات ووظائفها',p:[['الجذر','امتصاص الماء والأملاح'],['الساق','نقل الماء والغذاء ودعم النبات'],['الورقة','صنع الغذاء بالبناء الضوئي'],['الزهرة','التكاثر'],['البذرة','تنتج نباتاً جديداً']],s:'openB'},
+{t:'الكميات الفيزيائية ووحداتها',p:[['القوة','نيوتن'],['الطاقة والشغل','جول'],['التيار الكهربائي','أمبير'],['المقاومة','أوم'],['فرق الجهد','فولت'],['الضغط','باسكال'],['القدرة','واط']],s:'openP'}];
+function actab(){const card=(g,i,t)=>`<button class="acard" data-g="${g}" data-i="${i}"><b>${t}</b></button>`;
+app.innerHTML=`<div class="box"><h2>الأنشطة التفاعلية</h2><p class="muted">اختر نشاطاً: تصنيف، أو ترتيب، أو توصيل، أو محاكاة كهربائية.</p>
+<h3 style="color:var(--gold2);margin:14px 0 8px">نشاط التصنيف</h3><div class="ac-grid">${SORT.map((x,i)=>card('s',i,x.t)).join('')}</div>
+<h3 style="color:var(--gold2);margin:14px 0 8px">نشاط الترتيب</h3><div class="ac-grid">${ORD.map((x,i)=>card('o',i,x.t)).join('')}</div>
+<h3 style="color:var(--gold2);margin:14px 0 8px">نشاط التوصيل</h3><div class="ac-grid">${MAT.map((x,i)=>card('m',i,x.t)).join('')}</div>
+<h3 style="color:var(--gold2);margin:14px 0 8px">محاكاة</h3><div class="ac-grid">${card('c',0,'الدائرة الكهربائية: قانون أوم')}</div></div>`;
+document.querySelectorAll('.acard').forEach(b=>b.onclick=()=>({s:aSort,o:aOrd,m:aMat,c:aCirc})[b.dataset.g](+b.dataset.i))}
+const back=`<button class="btn g" onclick="actab()" style="margin-top:12px">العودة للأنشطة</button>`;
+function aSort(i){const d=SORT[i],L=shuf([...d.A[1].map(x=>[x,0]),...d.B[1].map(x=>[x,1])]).slice(0,10);let n=0,sc=0;
+const show=()=>{if(n==L.length){app.innerHTML=`<div class="box" style="text-align:center"><h2>انتهى النشاط</h2><p class="q" style="color:var(--gold2);font-size:2rem">${sc} / ${L.length}</p><p class="muted">المصدر: ${srcLink(d.s)}</p><button class="btn" onclick="aSort(${i})">أعد النشاط</button> ${back}</div>`;return}
+app.innerHTML=`<div class="box"><h2>${d.t}</h2><div class="muted">${n+1} من ${L.length} · النقاط ${sc}</div><div class="bar"><i style="width:${n/L.length*100}%"></i></div><div class="bigword">${L[n][0]}</div><div class="two"><button class="opt" data-v="0" style="text-align:center;font-weight:700">${d.A[0]}</button><button class="opt" data-v="1" style="text-align:center;font-weight:700">${d.B[0]}</button></div><div id="fb"></div></div>`;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.v==L[n][1];if(ok)sc++;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.v==L[n][1])x.classList.add('ok')});if(!ok)b.classList.add('no');
+$('#fb').innerHTML=`<div class="res"><b style="color:${ok?'var(--ok)':'var(--no)'}">${ok?'صحيح!':'خطأ'}</b> — «${L[n][0]}» ينتمي إلى: ${L[n][1]?d.B[0]:d.A[0]}</div><button class="btn" id="nx" style="margin-top:10px">التالي</button>`;$('#nx').onclick=()=>{n++;show()}})};show()}
+function aOrd(i){const d=ORD[i],items=shuf(d.i);let k=0,err=0;
+app.innerHTML=`<div class="box"><h2>${d.t}</h2><p class="muted">اضغط على العناصر بالترتيب الصحيح من الأول إلى الأخير.</p><div id="ol">${items.map(x=>`<button class="opt">${x}</button>`).join('')}</div><div id="fb" class="muted"></div></div>`;
+document.querySelectorAll('#ol .opt').forEach(b=>b.onclick=()=>{if(b.textContent==d.i[k]){b.classList.add('ok');b.disabled=true;b.textContent=(k+1)+'. '+b.textContent;k++;if(k==d.i.length)$('#fb').innerHTML=`<div class="res"><b style="color:var(--ok)">أحسنت! الترتيب صحيح</b> وعدد المحاولات الخاطئة: ${err}.<br><span class="muted">المصدر: ${srcLink(d.s)}</span></div>${back}`}else{err++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}})}
+function aMat(i){const d=MAT[i];let L=null,done=0;const ls=shuf(d.p.map(x=>x[0])),rs=shuf(d.p.map(x=>x[1]));
+app.innerHTML=`<div class="box"><h2>${d.t}</h2><p class="muted">اضغط عنصراً من العمود الأول ثم ما يناسبه من العمود الثاني.</p><div class="mt"><div id="lc">${ls.map(x=>`<button class="opt">${x}</button>`).join('')}</div><div id="rc">${rs.map(x=>`<button class="opt">${x}</button>`).join('')}</div></div><div id="fb"></div></div>`;
+document.querySelectorAll('#lc .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lc .opt').forEach(x=>x.classList.remove('sel'));L=b;b.classList.add('sel')});
+document.querySelectorAll('#rc .opt').forEach(b=>b.onclick=()=>{if(!L)return;const ok=d.p.some(p=>p[0]==L.textContent&&p[1]==b.textContent);if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;L=null;if(++done==d.p.length)$('#fb').innerHTML=`<div class="res"><b style="color:var(--ok)">أحسنت! أنهيت كل التوصيلات.</b><br><span class="muted">المصدر: ${srcLink(d.s)}</span></div>${back}`}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}})}
+function aCirc(){app.innerHTML=`<div class="box"><h2>الدائرة الكهربائية وقانون أوم</h2><p class="muted">غيّر الجهد والمقاومة وراقب التيار وسطوع المصباح.</p>
+<div class="bulb" id="bb"></div><label>الجهد: <b id="vv"></b> فولت</label><input type="range" id="vs" min="1" max="12" step="1" value="6"><label>المقاومة: <b id="rv"></b> أوم</label><input type="range" id="rs" min="1" max="20" step="1" value="6">
+<div class="res" id="cr"></div><p class="muted">القوانين: I = V ÷ R ، والقدرة P = V × I. المصدر: ${srcLink('openP')}</p>${back}</div>`;
+const u=()=>{const V=+$('#vs').value,r=+$('#rs').value,I=V/r,P=V*I,br=Math.min(1,P/40);$('#vv').textContent=V;$('#rv').textContent=r;$('#bb').style.cssText=`background:rgba(255,213,79,${.12+br*.88});box-shadow:0 0 ${br*60}px ${br*18}px rgba(255,213,79,${br*.8})`;
+$('#cr').innerHTML=`التيار I = ${V} ÷ ${r} = <b>${fmt(I)} أمبير</b><br>القدرة P = ${V} × ${fmt(I)} = <b>${fmt(P)} واط</b>`};
+$('#vs').oninput=$('#rs').oninput=u;u()}
+/* ===== sources ===== */
+function srtab(){app.innerHTML=`<div class="box src"><h2>المصادر والمراجع</h2><p class="muted">اعتمدت اللعبة على الجهات التالية. للتعمق أو التحقق افتح الروابط.</p><ul>${Object.values(S).map(s=>`<li><b>${s.n}</b>${s.u?`<a href="${s.u}" target="_blank" rel="noopener" dir="ltr">${s.u}</a>`:'<span class="muted">مرجع مطبوع، يُراجع في مكتبة المدرسة أو الجامعة.</span>'}</li>`).join('')}</ul>
+<p class="muted">تنبيه: التجارب في هذه اللعبة افتراضية للتعلم فقط. لا تخلط مواد منزلية أو كيميائية دون إشراف معلم.</p></div>`}
+ptab();
+if(window.self!==window.top){const b=document.querySelector('.back');if(b)b.style.display='none'}
+</script>
+</body>
+</html>

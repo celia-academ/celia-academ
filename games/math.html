@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>أكاديمية سيليا التعليمية | الرياضيات التفاعلية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--bg:#fff;--cd:#fff;--tx:#3a2410;--mu:#7a6646;--pr:#d4af37;--pt:#3a2410;--ok:#15803d;--no:#b91c1c;--bd:#ead9a6;--br:rgba(110,64,20,.12);--br2:rgba(110,64,20,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 14px;text-align:center}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+.lv{display:flex;gap:8px;align-items:center;margin-bottom:12px;color:var(--mu)}
+.lv button{padding:6px 14px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:20px;font:inherit;cursor:pointer}
+.lv button.on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center;cursor:pointer;font:inherit;color:var(--tx)}
+.card:active{transform:scale(.97)}
+.card .i{font-size:1.8rem;display:block}
+.card b{display:block;margin:4px 0}
+.card small{color:var(--mu);display:block}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--pr);transition:width .3s}
+.fm{background:var(--bg);border-radius:10px;padding:8px 12px;margin-bottom:12px;color:var(--mu);text-align:center}
+.q{font-size:1.35rem;text-align:center;margin:16px 0;font-weight:600}
+bdi{unicode-bidi:isolate}
+input{width:100%;font:inherit;font-size:1.3rem;text-align:center;padding:12px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+.btn{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:var(--pr);color:var(--pt);font:inherit;font-weight:700;cursor:pointer}
+.btn.g{background:var(--bd);color:var(--tx)}
+.fb{text-align:center;min-height:28px;margin-top:10px;font-weight:700}
+.ok{color:var(--ok)}.no{color:var(--no)}
+.top{display:flex;justify-content:space-between;color:var(--mu);font-size:.95rem}
+.end{text-align:center}.end .big{font-size:3rem}.lv{flex-wrap:wrap}.top{gap:8px}.fm b{color:var(--tx)}table{width:100%;border-collapse:collapse;margin-top:8px}.brand{text-align:center;margin:6px 0 16px;padding:16px;border:1px solid var(--pr);border-radius:18px;background:linear-gradient(135deg,#1f1808,#07070a);box-shadow:0 0 24px rgba(212,175,55,.18)}.brand h1{margin:4px 0;color:var(--pr);font-size:1.45rem}.brand small{color:var(--mu)}.card:hover,.card:focus{border-color:var(--pr)}.ft{text-align:center;color:var(--mu);font-size:.85rem;margin:20px 0 8px}a{color:var(--pr)}.tabs{flex-wrap:wrap}.tabs button{min-width:30%}.tabs button,.lv button,.card,.btn,.btn.g,.pb{background:var(--br);color:var(--tx);border:1.5px solid var(--pr)}.tabs button.on,.lv button.on{background:var(--br2);color:var(--tx);box-shadow:0 0 0 2px rgba(212,175,55,.4)}.pb{padding:6px 12px;border-radius:20px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}.fm{background:#fbf6e6}.box{box-shadow:0 1px 8px rgba(110,64,20,.08)}.brand{background:linear-gradient(135deg,#fffaf0,#fff);box-shadow:0 0 18px rgba(212,175,55,.22)}.brand h1{color:#8a6a14}a{color:#8a6a14}td{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:center;font-size:.9rem}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../favicon.png"><meta name="theme-color" content="#0D0F12">
+<style id="celia-theme">
+:root{color-scheme:dark;--bg:#0D0F12;--cd:#1B1F26;--tx:#F3F0E6;--mu:#BFBAAC;--pr:#C9A24B;--pt:#0D0F12;--bd:rgba(201,162,75,.32);--br:rgba(201,162,75,.08);--br2:rgba(201,162,75,.24);--ok:#4ADE80;--no:#F87171}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:radial-gradient(circle at 80% -10%,rgba(201,162,75,.16),transparent 45%),#0D0F12;min-height:100vh}
+h1,h2,h3,.q,.end .big+*{font-family:'El Messiri','IBM Plex Sans Arabic',sans-serif}
+.brand{display:flex;align-items:center;gap:16px;text-align:start;padding:14px 18px;background:linear-gradient(135deg,#1B1F26,#0D0F12);border:1px solid rgba(201,162,75,.5);box-shadow:0 0 28px rgba(201,162,75,.15)}
+.brand img{width:76px;height:76px;border-radius:50%;flex:none;animation:cg 5s ease-in-out infinite}
+.brand h1{color:#E8CC82;font-size:1.45rem;margin:0}.brand small{color:var(--mu)}
+.brand .back{margin-inline-start:auto;font-size:.88rem;color:#E8CC82;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}
+.brand .back:hover{background:#C9A24B;color:#0D0F12}
+.fm{background:rgba(201,162,75,.08)}a{color:#E8CC82}
+.box,.card{background:var(--cd);box-shadow:none}
+.card{transition:transform .25s,border-color .25s,background .25s}.card:hover{transform:translateY(-3px);background:#20252D}
+.btn{background:linear-gradient(135deg,#E8CC82,#C9A24B);color:#0D0F12;border:0}.btn.g{background:var(--br);color:var(--tx);border:1.5px solid var(--pr)}
+.tabs button.on,.lv button.on{background:#C9A24B;color:#0D0F12;box-shadow:none}
+input{background:#0D0F12;color:var(--tx)}input:focus{outline:none;border-color:#C9A24B;box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+.bar i{background:linear-gradient(90deg,#9A7A2E,#E8CC82)}
+.ft{display:flex;align-items:center;justify-content:center;gap:8px}
+@keyframes cg{50%{transform:translateY(-4px);box-shadow:0 8px 22px rgba(201,162,75,.35)}}
+@media(max-width:520px){.brand{flex-wrap:wrap;justify-content:center;text-align:center}.brand .back{margin:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<div class="brand"><img src="../top-image.png" alt="شعار أكاديمية سيليا"><div><h1>أكاديمية سيليا التعليمية</h1><small>عالم الرياضيات التفاعلي</small></div><a class="back" href="../index.html#games" target="_top">العودة إلى الموقع</a></div>
+<div class="tabs" id="tabs"></div>
+<div id="app"></div><div class="ft">أكاديمية سيليا التعليمية &copy; 2026</div>
+</main>
+<script>
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)];
+const MX=[10,50,100],MM=[9,12,20];
+const GAMES={
+add:{t:'الجمع',i:'➕',d:'اجمع العددين',g:l=>{const a=R(1,MX[l]),b=R(1,MX[l]);return[`${a} + ${b} = ؟`,a+b]}},
+sub:{t:'الطرح',i:'➖',d:'اطرح العددين',g:l=>{let a=R(1,MX[l]),b=R(1,MX[l]);if(b>a)[a,b]=[b,a];return[`${a} − ${b} = ؟`,a-b]}},
+mul:{t:'الضرب',i:'✖️',d:'جدول الضرب',g:l=>{const a=R(2,MM[l]),b=R(2,MM[l]);return[`${a} × ${b} = ؟`,a*b]}},
+div:{t:'القسمة',i:'➗',d:'اقسم بدون باقي',g:l=>{const b=R(2,MM[l]),c=R(2,MM[l]);return[`${b*c} ÷ ${b} = ؟`,c]}},
+sqr:{t:'المربعات والجذور',i:'√',d:'مربع العدد وجذره',g:l=>{const a=R(2,[10,15,25][l]);return P([[`${a}² = ؟`,a*a],[`√${a*a} = ؟`,a]])}},
+miss:{t:'أكمل الفراغ',i:'❓',d:'جد العدد الناقص',g:l=>{const a=R(2,MX[l]),b=R(2,MX[l]),k=a%8+2;return P([[`${a} + ؟ = ${a+b}`,b],[`؟ × ${k} = ${k*b}`,b],[`${a+b} − ؟ = ${a}`,b]])}},
+seq:{t:'ما العدد التالي؟',i:'🔢',d:'اكتشف النمط',g:l=>{const a=R(1,10),d=R(2,[5,9,15][l]);return[`${a} ، ${a+d} ، ${a+2*d} ، ${a+3*d} ، ؟`,a+4*d]}},
+frac:{t:'الكسور',i:'🍕',d:'جمع الكسور وكسر العدد',g:l=>{const d=R(3,[8,10,12][l]),a=R(1,d-2),b=R(1,d-1-a),k=R(2,9);return P([[`${a}/${d} + ${b}/${d} = ؟/${d}`,a+b],[`${a}/${d} من ${d*k} = ؟`,a*k],[`${a*k}/${d*k} = ؟/${d}`,a]])}},
+dec:{t:'الأعداد العشرية',i:'🔟',d:'جمع وطرح وضرب العشريات',g:l=>{const M=[99,199,499][l],a=R(11,M)/10,b=R(11,M)/10,m=P([10,100]);return P([[`${a} + ${b} = ؟`,+(a+b).toFixed(1)],[`${Math.max(a,b)} − ${Math.min(a,b)} = ؟`,+Math.abs(a-b).toFixed(1)],[`${a} × ${m} = ؟`,+(a*m).toFixed(1)]])}},
+blitz:{t:'تحدي 60 ثانية',i:'⚡',d:'أكبر عدد من الإجابات',timed:1,g:l=>GAMES[P(['add','sub','mul','div'])].g(l)},
+mix:{t:'تحدي مختلط',i:'🎲',d:'كل العمليات معًا',g:l=>GAMES[P(['add','sub','mul','div'])].g(l)}
+};
+const GEO={
+rect:{t:'مساحة المستطيل',i:'▭',f:'المساحة = الطول × العرض',g:()=>{const a=R(2,15),b=R(2,12);return[`مستطيل طوله ${a} وعرضه ${b}. ما مساحته؟`,a*b]}},
+prect:{t:'محيط المستطيل',i:'⬜',f:'المحيط = 2 × (الطول + العرض)',g:()=>{const a=R(2,20),b=R(2,15);return[`مستطيل طوله ${a} وعرضه ${b}. ما محيطه؟`,2*(a+b)]}},
+sq:{t:'مساحة المربع',i:'◼️',f:'المساحة = الضلع × الضلع',g:()=>{const a=R(2,20);return[`مربع طول ضلعه ${a}. ما مساحته؟`,a*a]}},
+tri:{t:'مساحة المثلث',i:'△',f:'المساحة = ½ × القاعدة × الارتفاع',g:()=>{const a=2*R(2,12),h=R(2,15);return[`مثلث قاعدته ${a} وارتفاعه ${h}. ما مساحته؟`,a*h/2]}},
+ang:{t:'زوايا المثلث',i:'📐',f:'مجموع زوايا المثلث = 180°',g:()=>{const a=R(30,90),b=R(20,80);return[`في مثلث زاويتان ${a}° و ${b}°. ما قياس الزاوية الثالثة؟`,180-a-b]}},
+pyth:{t:'نظرية فيثاغورس',i:'🔺',f:'الوتر² = ضلع² + ضلع²',g:()=>{const t=P([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[7,24,25]]);return[`مثلث قائم ضلعاه ${t[0]} و ${t[1]}. ما طول الوتر؟`,t[2]]}},
+para:{t:'مساحة متوازي الأضلاع',i:'▱',f:'المساحة = القاعدة × الارتفاع',g:()=>{const a=R(3,15),h=R(2,10);return[`متوازي أضلاع قاعدته ${a} وارتفاعه ${h}. ما مساحته؟`,a*h]}},
+trap:{t:'مساحة شبه المنحرف',i:'⏢',f:'المساحة = ½ × (ق١ + ق٢) × الارتفاع',g:()=>{const a=R(2,10),b=a+2*R(1,5),h=R(2,10);return[`شبه منحرف قاعدتاه ${a} و ${b} وارتفاعه ${h}. ما مساحته؟`,(a+b)*h/2]}},
+comp:{t:'زوايا متتامة ومتكاملة',i:'∠',f:'المتتامتان = 90° ، المتكاملتان = 180°',g:()=>{const a=R(10,80);return P([[`ما متمّمة الزاوية ${a}°؟`,90-a],[`ما مكمّلة الزاوية ${a+10}°؟`,170-a]])}},
+poly:{t:'زوايا المضلع',i:'⬠',f:'مجموع الزوايا الداخلية = (ن − 2) × 180°',g:()=>{const n=R(3,10);return[`ما مجموع الزوايا الداخلية لمضلع عدد أضلاعه ${n}؟`,(n-2)*180]}},
+cube:{t:'حجم المكعب',i:'🧊',f:'الحجم = الضلع × الضلع × الضلع',g:()=>{const a=R(2,9);return[`مكعب طول حرفه ${a}. ما حجمه؟`,a**3]}},
+box:{t:'حجم متوازي المستطيلات',i:'📦',f:'الحجم = الطول × العرض × الارتفاع',g:()=>{const a=R(2,10),b=R(2,9),c=R(2,8);return[`صندوق أبعاده ${a} و ${b} و ${c}. ما حجمه؟`,a*b*c]}},
+cubeS:{t:'المساحة الكلية للمكعب',i:'🎲',f:'المساحة الكلية = 6 × الضلع²',g:()=>{const a=R(2,10);return[`مكعب طول حرفه ${a}. ما مساحته الكلية؟`,6*a*a]}},
+psq:{t:'محيط المربع',i:'🟦',f:'المحيط = 4 × الضلع',g:()=>{const a=R(2,25);return[`مربع طول ضلعه ${a}. ما محيطه؟`,4*a]}},
+rhomb:{t:'مساحة المعين',i:'◇',f:'المساحة = ½ × القطر الأول × القطر الثاني',g:()=>{const a=2*R(2,8),b=R(2,12);return[`معين قطراه ${a} و ${b}. ما مساحته؟`,a*b/2]}},
+cyl:{t:'حجم الأسطوانة',i:'🥫',f:'الحجم = π × نق² × الارتفاع (π = 3.14)',g:()=>{const r=R(1,5),h=R(2,8);return[`أسطوانة نصف قطرها ${r} وارتفاعها ${h}. ما حجمها؟ (π = 3.14)`,+(3.14*r*r*h).toFixed(2)]}},
+circA:{t:'مساحة الدائرة',i:'⭕',f:'المساحة = π × نق² (π = 3.14)',g:()=>{const r=R(1,10);return[`دائرة نصف قطرها ${r}. ما مساحتها؟ (π = 3.14)`,+(3.14*r*r).toFixed(2)]}},
+circP:{t:'محيط الدائرة',i:'🔵',f:'المحيط = 2 × π × نق (π = 3.14)',g:()=>{const r=R(1,10);return[`دائرة نصف قطرها ${r}. ما محيطها؟ (π = 3.14)`,+(6.28*r).toFixed(2)]}}
+};
+const ALG={
+sum2:{t:'مربع المجموع',i:'²',f:'(س + ص)² = س² + 2سص + ص²',g:()=>{const a=R(2,9);return P([[`(س + ${a})² = س² + ؟س + ${a*a} ، ما قيمة ؟`,2*a],[`(س + ${a})² = س² + ${2*a}س + ؟ ، ما قيمة ؟`,a*a]])}},
+dif2:{t:'مربع الفرق',i:'−²',f:'(أ − ب)² = أ² − 2أب + ب²',g:()=>{const b=R(1,9),a=b+R(1,9);return[`احسب (${a} − ${b})² بالقانون`,(a-b)**2]}},
+dsq:{t:'فرق مربعين',i:'⚖️',f:'أ² − ب² = (أ + ب)(أ − ب)',g:()=>{const a=R(5,20),b=R(1,a-1);return[`احسب ${a}² − ${b}²`,a*a-b*b]}},
+lin:{t:'حل معادلة',i:'🔍',f:'أس + ب = ج ⟸ س = (ج − ب) ÷ أ',g:()=>{const x=R(1,12),a=R(2,9),b=R(1,20);return[`${a}س + ${b} = ${a*x+b} ، س = ؟`,x]}},
+fact:{t:'ضرب حدّانيتين',i:'🧮',f:'(س + أ)(س + ب) = س² + (أ+ب)س + أب',g:()=>{const a=R(1,9),b=R(1,9);return P([[`(س + ${a})(س + ${b}) = س² + ؟س + ${a*b} ، ما قيمة ؟`,a+b],[`(س + ${a})(س + ${b}) = س² + ${a+b}س + ؟ ، ما قيمة ؟`,a*b]])}},
+pct:{t:'النسبة المئوية',i:'٪',f:'الجزء = النسبة ÷ 100 × الكل',g:()=>{const p=P([10,20,25,50,5,15,30]),t=P([40,80,100,120,200,60]);return[`احسب ${p}% من ${t}`,p*t/100]}},
+avg:{t:'المتوسط الحسابي',i:'📊',f:'المتوسط = مجموع القيم ÷ عددها',g:()=>{const m=R(5,30),a=R(1,4),b=R(1,4);return[`ما متوسط الأعداد ${m-a} ، ${m+b} ، ${m+a} ، ${m-b}؟`,m]}},
+pow:{t:'قوانين الأسس',i:'⬆️',f:'أ^م × أ^ن = أ^(م+ن)',g:()=>{const a=R(2,5),m=R(1,3),n=R(1,3);return[`احسب ${a}^${m} × ${a}^${n}`,a**(m+n)]}},
+speed:{t:'المسافة والسرعة',i:'🚗',f:'المسافة = السرعة × الزمن',g:()=>{const v=R(2,12)*10,t=R(2,6);return[`سيارة سرعتها ${v} كم/س سارت ${t} ساعات. كم قطعت من المسافة؟`,v*t]}},
+arith:{t:'المتتالية الحسابية',i:'🪜',f:'الحد النوني = أ₁ + (ن − 1) × د',g:()=>{const a=R(1,10),d=R(2,6),n=R(5,12);return[`متتالية أولها ${a} وفرقها ${d}. ما الحد رقم ${n}؟`,a+(n-1)*d]}},
+ratio:{t:'النسبة والتناسب',i:'⚖',f:'أ/ب = ج/س ⟸ س = ب × ج ÷ أ',g:()=>{const a=R(2,6),b=R(2,9),k=R(2,6);return[`${a}/${b} = ${a*k}/س ، س = ؟`,b*k]}},
+sumN:{t:'مجموع الأعداد من 1 إلى ن',i:'∑',f:'1 + 2 + … + ن = ن(ن+1) ÷ 2',g:()=>{const n=R(5,30);return[`احسب 1 + 2 + 3 + … + ${n}`,n*(n+1)/2]}},
+sys:{t:'معادلتان مجموع وفرق',i:'↔️',f:'س = (مجموع + فرق) ÷ 2',g:()=>{const y=R(1,12),x=y+R(1,12);return[`س + ص = ${x+y} ، س − ص = ${x-y} ، س = ؟`,x]}},
+dist:{t:'قانون التوزيع',i:'🧩',f:'أ × (ب + ج) = أب + أج',g:()=>{const a=R(2,9),b=R(2,15),c=R(2,15);return[`احسب ${a} × (${b} + ${c})`,a*(b+c)]}}
+};
+const TABS=[['g','🎮 الألعاب',GAMES,'ألعاب الحساب'],['geo','📏 الهندسة',GEO],['alg','🔤 الجبر',ALG],['all','📖 كل القوانين',{}],['lb','🏆 الأبطال',{}],['src','📚 المراجع',{}]];
+let tab='g',L=0,S=null,TI=0,SND=true,BEST={};try{BEST=JSON.parse(localStorage.getItem('mw')||'{}')}catch(e){}
+let N=20,PN='',LB=[];try{PN=localStorage.getItem('mwn')||'';LB=JSON.parse(localStorage.getItem('mwb')||'[]')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SR=[['📏 الهندسة: المساحات والأحجام والمحيطات',[['OpenStax Prealgebra — Geometric Formulas','https://openstax.org/books/prealgebra/pages/c-geometric-formulas','حجم الصندوق والمكعب ومساحته الكلية'],['LibreTexts — Area, Surface Area and Volume Formulas','https://math.libretexts.org/Courses/College_of_the_Canyons/Math_130%3A_Math_for_Elementary_School_Teachers_(Lagusker)/06%3A_Geometry/6.05%3A_Area_Surface_Area_and_Volume_Formulas','المثلث والدائرة ومتوازي الأضلاع وشبه المنحرف'],['KPU — Basic Geometry Formulas','https://www.kpu.ca/sites/default/files/Learning%20Centres/Geo_BasicFormulas_MA.pdf','فيثاغورس وحجم الأسطوانة'],['IIT Kanpur SATHEE — Geometry and Mensuration','https://satheebihar.iitk.ac.in/sathee-railway-exams/student-corner/topic-wise-practice/maths/geometry-mensuration','مساحة المعين والمحيطات'],['Dummies — Formulas for Common Geometric Shapes','https://dummies.com/education/math/algebra/formulas-for-common-geometric-shapes','محيط المربع والمستطيل ومحيط الدائرة']]],['📐 الزوايا',[['NCETM — Geometrical Properties','https://ncetm.org.uk/media/sd2nvlc2/secmm-cc-audit-6-1-geometrical-properties.pdf','المتتامة والمتكاملة، مجموع زوايا المثلث والمضلع'],['Math Is Fun — Interior Angles of Polygons','https://www.mathsisfun.com/geometry/interior-angles-polygons.html','(ن − 2) × 180°']]],['🔤 الجبر',[['OpenStax Algebra & Trigonometry — Key Equations','https://openstax.org/books/algebra-and-trigonometry-2e/pages/1-key-equations','مربع المجموع وفرق مربعين'],['Michigan State Univ. — Useful Algebraic Identities','https://users.math.msu.edu/users/igor/ident.pdf','(أ ± ب)² و أ² − ب²'],['Cuemath — Algebraic Formulas','https://cuemath.com/algebra/algebraic-formulas','(س+أ)(س+ب) والحد النوني'],['GeeksforGeeks — Algebra Formulas (PDF)','https://media.geeksforgeeks.org/wp-content/uploads/20250529152631771250/Algebra-Formulas.pdf','المتتالية الحسابية: الحد النوني والمجموع']]]];
+function srcHTML(){return SR.map(g=>`<div class="box" style="margin-bottom:12px"><b>${g[0]}</b><ul style="padding-inline-start:18px;margin:8px 0 0">${g[1].map(s=>`<li style="margin-bottom:8px"><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a><br><small style="color:var(--mu)">${s[2]}</small></li>`).join('')}</ul></div>`).join('')+`<div class="box"><b>ملاحظة المراجعة</b><p>راجعتُ صيغ الهندسة والزوايا والمتطابقات الجبرية والمتتاليات مع هذه المصادر ولم أجد اختلافًا عن ما هو مستخدم في الأسئلة. أما القواعد الحسابية الأساسية (النسبة المئوية، المتوسط، المسافة = السرعة × الزمن، النسبة والتناسب، حل المعادلة، قانون التوزيع، ضرب الأسس) فهي قواعد معروفة ولم أربطها بمصدر محدد في هذه المراجعة. القيمة π = 3.14 تقريب شائع في المدارس.</p></div>`}
+function allHTML(){const sec=(t,set,tb)=>`<div class="box" style="margin-bottom:12px"><b>${t}</b>${Object.keys(set).map(k=>`<div style="padding:8px 0;border-bottom:1px solid var(--bd)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${set[k].i} ${set[k].t}</b><button class="pb" onclick="tab='${tb}';start('${k}')">تدرّب ▶</button></div><div class="fm" style="margin:6px 0 0">${set[k].f}</div></div>`).join('')}</div>`;
+const bs=['الإبدال: أ + ب = ب + أ ، أ × ب = ب × أ','التجميع: (أ + ب) + ج = أ + (ب + ج)','العنصر المحايد: أ + 0 = أ ، أ × 1 = أ','الضرب في الصفر: أ × 0 = 0 ، والقسمة على الصفر غير معرّفة','أولوية العمليات: الأقواس ثم الأسس ثم × ÷ ثم + −'];
+return sec('📏 قوانين الهندسة',GEO,'geo')+sec('🔤 قوانين الجبر',ALG,'alg')+`<div class="box"><b>🧮 قواعد الحساب الأساسية</b>${bs.map(x=>`<div class="fm" style="margin:8px 0 0">${x}</div>`).join('')}</div>`}
+function svLB(){try{localStorage.setItem('mwb',JSON.stringify(LB))}catch(e){}}
+function setPN(v){PN=v.trim().slice(0,14);try{localStorage.setItem('mwn',PN)}catch(e){}}
+function lbHTML(){const f=x=>LB.filter(e=>!!e.x==x).sort((a,b)=>b.s/(x?1:b.N||10)-a.s/(x?1:a.N||10)||a.t-b.t).slice(0,10);
+const tb=(t,x)=>{const a=f(x);return `<div class="box" style="margin-bottom:12px"><b>${t}</b>${a.length?`<table>${a.map((e,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(e.n)}</td><td>${esc(e.g)}</td><td>${e.s}${x?'':'/'+(e.N||10)}</td><td>${e.t}ث</td></tr>`).join('')}</table>`:'<p class="fb">لا نتائج بعد، العب جولة!</p>'}</div>`};
+return tb('🎯 أفضل الجولات',0)+tb('⚡ تحدي 60 ثانية',1)+`<button class="btn g" onclick="if(this.dataset.s){LB=[];svLB();home()}else{this.dataset.s=1;this.textContent='اضغط مرة أخرى للتأكيد'}">🗑 مسح اللوحة</button>`}
+const bid=k=>tab+k+(tab=='g'?L:'')+N;
+const bst=k=>{const b=BEST[bid(k)];return b?`🏅 ${b.s}${k=='blitz'?' إجابة':'/'+N+' · '+b.t+'ث'}`:''};
+function save(k,s,t){const id=bid(k),o=BEST[id];if(!o||s>o.s||(s==o.s&&t<o.t))BEST[id]={s,t,n:N};try{localStorage.setItem('mw',JSON.stringify(BEST))}catch(e){}}
+function beep(ok){if(!SND)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:200;g.gain.value=.08;o.start();o.stop(c.currentTime+(ok?.15:.3))}catch(e){}}
+function hint(){if(S.done)return;S.h=1;$('#fb').innerHTML=`💡 الإجابة تبدأ بالرقم ${String(S.cur[1])[0]} (لا تُحتسب نقطة لهذا السؤال)`}
+function again(){S.n=0;S.sc=0;S.st=0;S.bad=[];S.t0=Date.now();next()}
+const $=s=>document.querySelector(s);
+const num=s=>parseFloat(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.').trim());
+
+function tabs(){
+ $('#tabs').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="tab='${t[0]}';S=null;home()">${t[1]}</button>`).join('');
+}
+function home(){clearInterval(TI);
+ tabs();
+ const set=TABS.find(t=>t[0]==tab)[2];
+ let h=`${['lb','src','all'].includes(tab)?'':'<div class="lv">عدد الأسئلة:'+[10,20,30,50].map(n=>`<button class="${N==n?'on':''}" onclick="N=${n};home()">${n}</button>`).join('')+'</div>'}<div class="lv"><button onclick="SND=!SND;home()">${SND?'🔊 الصوت':'🔇 صامت'}</button><input id="pn" value="${esc(PN)}" placeholder="اسم اللاعب" onchange="setPN(this.value)" style="width:150px;font-size:1rem;padding:6px"></div>`;
+ if(tab=='g')h+=`<div class="lv">المستوى:${['سهل','متوسط','صعب'].map((n,i)=>`<button class="${L==i?'on':''}" onclick="L=${i};home()">${n}</button>`).join('')}</div>`;
+ h+='<div class="grid">'+Object.keys(set).map(k=>`<button class="card" onclick="start('${k}')"><span class="i">${set[k].i}</span><b>${set[k].t}</b><small>${set[k].d||N+' سؤالًا'}</small><small>${bst(k)}</small></button>`).join('')+'</div>';
+ if(tab=='lb')h+=lbHTML();if(tab=='src')h+=srcHTML();if(tab=='all')h+=allHTML();$('#app').innerHTML=h;
+}
+function start(k){
+ const set=TABS.find(t=>t[0]==tab)[2];
+ S={o:set[k],k,n:0,sc:0,st:0,bad:[],t0:Date.now(),done:false};next();
+}
+function next(){
+ if(S.o.timed?(Date.now()-S.t0)>=60000:S.n==N)return end();
+ S.n++;S.done=false;S.h=0;S.cur=S.o.g(L);clearInterval(TI);TI=setInterval(()=>{const c=Math.floor((Date.now()-S.t0)/1000),e=$('#tm');if(S.o.timed){if(c>=60){end();return}const b=$('.bar i');if(b)b.style.width=c*100/60+'%'}if(e)e.textContent=S.o.timed?60-c:c},500);
+ $('#app').innerHTML=`<div class="box"><div class="top"><span>السؤال ${S.n}${S.o.timed?'':' / '+N}</span><span>🔥 ${S.st}</span><span>⏱ <b id="tm">${S.o.timed?60:0}</b>ث</span><span>⭐ ${S.sc}</span></div>
+ <div class="bar"><i style="width:${(S.n-1)*100/N}%"></i></div>
+ ${S.o.f?`<div class="fm">${S.o.f}</div>`:`<div class="fm">${S.o.d}</div>`}
+ <div class="q"><bdi>${S.cur[0]}</bdi></div>
+ <input id="a" inputmode="decimal" autocomplete="off" placeholder="اكتب إجابتك" autofocus>
+ <button class="btn" id="go" onclick="check()">تحقق</button>
+ <div class="fb" id="fb"></div>
+ <button class="btn g" onclick="hint()">💡 تلميح</button><button class="btn g" onclick="home()">رجوع</button></div>`;
+ $('#a').focus();
+ $('#a').onkeydown=e=>{if(e.key=='Enter')S.done?next():check()};
+}
+function check(){
+ if(S.done)return next();
+ const v=num($('#a').value);
+ if(isNaN(v)){$('#fb').innerHTML='<span class="no">اكتب رقمًا أولًا</span>';return}
+ S.done=true;$('#a').disabled=true;
+ const ok=Math.abs(v-S.cur[1])<0.011;
+ if(ok&&!S.h){S.sc++;S.st++}else if(!ok){S.st=0;S.bad.push(S.cur)}beep(ok);
+ $('#fb').innerHTML=ok?'<span class="ok">✅ أحسنت! إجابة صحيحة</span>':`<span class="no">❌ الإجابة الصحيحة: ${S.cur[1]}</span>`;
+ $('#go').textContent=S.n==N?'عرض النتيجة':'السؤال التالي';
+}
+function end(){clearInterval(TI);const T=S.o.timed?60:Math.floor((Date.now()-S.t0)/1000);save(S.k,S.sc,T);LB.push({n:PN||'لاعب',g:S.o.t,s:S.sc,t:T,x:S.o.timed?1:0,N});LB=LB.slice(-200);svLB();
+ const s=S.sc,m=s==N?'ممتاز! علامة كاملة 🏆':s>=N*.7?'رائع جدًا 👏':s>=N*.5?'جيد، استمر بالتدريب 💪':'حاول مرة أخرى، ستتحسن 🌱';
+ $('#app').innerHTML=`<div class="box end"><div class="big">${s>=N*.7?'🎉':'📘'}</div><h2>نتيجتك: ${s}${S.o.timed?' إجابة صحيحة':' من '+N}</h2><p>⏱ ${T} ثانية</p>${S.bad.length?`<div class="fm" style="text-align:right"><b>راجع أخطاءك:</b><br>${S.bad.map(b=>`<bdi>${b[0]}</bdi> ← <b>${b[1]}</b>`).join('<br>')}</div>`:''}<p>${m}</p>
+ <button class="btn" onclick="again()">إعادة المحاولة</button>
+ <button class="btn g" onclick="home()">القائمة الرئيسية</button></div>`;
+}
+home();
+if(window.self!==window.top){var b=document.querySelector(".brand .back");if(b)b.style.display="none"}</script></body></html>
