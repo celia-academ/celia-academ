@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>اختبار تحديد المستوى | أكاديمية سيليا</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D0F12;--ink2:#181C23;--primary:#14171C;--accent:#C9A24B;--gold-2:#E8CC82;--gold-d:#8A6B22;--paper:#F5F3EE;--line:#E3DFD3;--text:#23272E;--muted:#5E6570;--wa:#1FA855;--ok:#2E7D5B;--bad:#B3261E}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--text);background:var(--paper);line-height:1.8;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'El Messiri','IBM Plex Sans Arabic',sans-serif;margin:0;line-height:1.35;color:var(--primary)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{background:var(--ink);padding-top:env(safe-area-inset-top)}
+.top div{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.top img{border-radius:8px}
+.top strong{font:700 1.15rem 'El Messiri';color:var(--gold-2);margin-inline-end:auto}
+.top button{font:inherit;font-size:.9rem;color:#CFCBC0;background:none;border:1px solid rgba(201,162,75,.45);border-radius:999px;padding:5px 16px;cursor:pointer;transition:.2s}
+.top button:hover{color:var(--ink);background:var(--accent)}
+.hero{text-align:center;color:#fff;padding:34px 20px 98px;border-bottom:3px solid var(--accent);background:radial-gradient(circle at 18% 25%,rgba(201,162,75,.20),transparent 42%),radial-gradient(circle at 85% 0,rgba(201,162,75,.14),transparent 46%),linear-gradient(180deg,var(--ink),var(--ink2))}
+.ht{font:700 clamp(1.7rem,5vw,2.6rem) 'El Messiri';margin:0;line-height:1.3}.ht span{color:var(--gold-2)}
+.hs{color:#C9C5BA;max-width:560px;margin:10px auto 0}
+body.run .hero{padding:14px 20px 84px}body.run .hs{display:none}body.run .ht{font-size:1.25rem}
+main{max-width:980px;margin:-72px auto 0;padding:0 20px 56px;position:relative}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px;box-shadow:0 24px 60px rgba(13,15,18,.16)}
+.card h1{font-size:1.7rem;margin-bottom:4px}
+.lead{color:var(--muted);margin:6px 0 20px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.92rem;color:var(--muted);margin-bottom:10px}
+.meta span:first-child{font-weight:600;color:var(--primary)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:24px}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold-d),var(--accent),var(--gold-2));transition:width .35s}
+.hint{display:inline-block;font-weight:600;color:var(--gold-d);background:#FBF6E8;border:1px solid #EFE3BF;border-radius:999px;padding:3px 16px;margin:0 0 16px;font-size:.92rem}
+label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px;color:var(--primary)}
+input,textarea{width:100%;padding:13px 16px;font:inherit;color:var(--text);background:#FBFBFA;border:1.5px solid #D6D2C6;border-radius:12px;transition:.2s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(201,162,75,.22);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px}
+.en{direction:ltr;text-align:left}
+.center{text-align:center}
+.tk{direction:ltr;color:var(--primary);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:700}.tk.low{color:var(--bad);border-color:var(--bad)}
+.word{font:700 3.4rem 'El Messiri';letter-spacing:8px;color:var(--primary);text-align:center;direction:ltr;margin:6px 0 10px;padding:22px 10px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#FFFDF8,#F6F0DF)}
+.word b{color:var(--gold-d);border-bottom:3px solid var(--accent)}
+.pi{width:190px;text-align:center;font-size:1.9rem;letter-spacing:6px;direction:ltr}
+.rd{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.passage{background:#FBF9F3;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:18px 20px;max-height:70vh;overflow:auto;line-height:1.9}.passage p{margin:0 0 12px}
+.q{font-size:1.2rem;font-weight:600;margin:0 0 16px;color:var(--primary)}
+.opts{display:grid;gap:12px;direction:ltr}
+.opt{display:flex;align-items:center;gap:14px;margin:0;padding:14px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:500;color:var(--text);transition:.2s}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 8px 18px rgba(201,162,75,.16)}
+.opt:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 22px rgba(13,15,18,.25)}
+.opt input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 30px;font:600 1rem 'IBM Plex Sans Arabic';border-radius:12px;border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-p{background:linear-gradient(135deg,var(--gold-2),var(--accent));color:var(--ink);box-shadow:0 8px 20px rgba(201,162,75,.30)}.btn-p:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 26px rgba(201,162,75,.42)}
+.btn-g{background:#fff;color:var(--primary);border-color:var(--line)}.btn-g:hover{border-color:var(--accent)}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ring{--p:0;width:156px;height:156px;border-radius:50%;display:grid;place-items:center;margin:8px auto 14px;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:124px;height:124px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 1.9rem 'El Messiri';color:var(--primary);direction:ltr}
+.ring+.lvl{display:table;margin:0 auto}
+.lvl{padding:5px 20px;border-radius:999px;background:var(--primary);color:var(--gold-2);font-weight:600}.lvl.ok{background:var(--ok);color:#fff}.lvl.no{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.res{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}.res li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.res b{direction:ltr;color:var(--gold-d)}
+.cnt{font-size:.9rem;color:var(--muted);margin-top:6px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.map2{grid-template-columns:repeat(2,1fr)}
+.lvc{position:relative;border:1.5px solid var(--line);border-radius:18px;padding:22px 20px;background:#fff;display:flex;flex-direction:column;gap:6px;transition:.2s}
+.lvc:hover{border-color:var(--accent);box-shadow:0 12px 28px rgba(13,15,18,.10)}
+.lvc h3{font-size:1.15rem}.lvc p{margin:2px 0 12px;color:var(--muted);font-size:.93rem}.lvc .btn{margin-top:auto;padding:11px 20px}
+.lvc.pass{border-color:var(--accent);background:linear-gradient(180deg,#FFFDF6,#fff)}.lvc.lock{background:#F4F2EC;border-style:dashed;opacity:.75}.lvc.lock:hover{box-shadow:none;border-color:var(--line)}
+.tag{align-self:flex-start;font-size:.8rem;padding:2px 12px;border-radius:999px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}.pass .tag{background:var(--primary);color:var(--gold-2);border-color:var(--primary)}
+.num,.bdg{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--gold-2);border:2px solid var(--accent);font:700 1.25rem 'El Messiri';margin-bottom:6px}
+.lock .num{background:#CFCBC0;color:#fff;border-color:#CFCBC0}
+@media(max-width:760px){main{padding:0 14px 40px}.card{padding:22px 16px;border-radius:16px}.row,.rd,.map,.map2{grid-template-columns:1fr}.passage{max-height:none}.word{font-size:2.4rem;letter-spacing:4px}.actions .btn{width:100%}.hero{padding:26px 16px 90px}}
+  .cardimg{width:100%;max-width:520px;display:block;margin:14px auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 16px 36px rgba(13,15,18,.2)}.cardbox .actions{justify-content:center}.cnt.center{text-align:center;max-width:520px;margin:6px auto 0}
+.res li small{display:block;color:var(--muted);font-size:.85rem;line-height:1.6}.res .cl{direction:rtl;color:var(--primary)}.res li.weak>b{color:var(--bad)}.why{background:#FDF1EF;border:1px solid #F3C9C3;color:var(--bad);border-radius:12px;padding:10px 14px;margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div><img src="top-image.png" alt="" width="36" height="36" onerror="this.remove()"><strong>أكاديمية سيليا التعليمية</strong><button type="button" id="ex">خروج</button></div></header>
+<section class="hero"><p class="ht">اختبار تحديد <span>المستوى</span></p><p class="hs">اعرف مستوى طالبك في الإنجليزية والرياضيات والفرنسية والألمانية، وسنرشّح له المجموعة المناسبة.</p></section>
+<main><div class="card" id="app"></div></main>
+<script>
+(function(){
+var app=document.getElementById('app'),KEY='celia-pt-v4';
+var P1='Sara has a small brown dog. His name is Max. Every morning, Sara and Max go to the park. Max likes to run and jump. In the afternoon, Sara does her homework and Max sleeps under the table. At night, they are both tired.';
+var P2='Omar lives in a small village in Egypt. There was no library in his village, so he had to take a bus to the city to borrow books. The trip took one hour, and the bus only came twice a week. Omar loved reading, but he was often disappointed because he could not get new books easily.\n\nOne day, Omar had an idea. He asked his neighbours to bring the books they did not need. Within a month, he had collected more than two hundred books. His father helped him build wooden shelves in the garage, and his sister painted a bright sign that said \u201cVillage Library\u201d.\n\nAt first, only the children came. Later, their parents began to visit too. Omar made a simple rule: you can borrow any book for two weeks, but you must return it in good condition. Today, the library is open every afternoon, and Omar, who is now sixteen, teaches younger children to read there. He says the best part of the project is seeing a child finish a whole book for the first time.';
+var P3='For centuries, people believed that the human brain stopped growing after childhood. Scientists now know this is not true. Research shows that the brain keeps changing throughout our lives, a process called neuroplasticity. Every time we learn a new skill, such as playing the piano or speaking a language, connections between brain cells become stronger.\n\nHowever, change does not come automatically. Experts say that learning works best when it is challenging but not impossible, and when it is practised regularly rather than in one long session. Sleep also plays a vital role, because the brain organises new information while we rest.\n\nSome people worry that they are too old to learn. The evidence suggests otherwise. In one study, adults in their seventies who learned to juggle showed measurable growth in the areas of the brain connected to movement and vision. The researchers concluded that it is never too late to start, although progress may be slower than for the young.';
+var HS='استمع للكلمة ثم اكتب الحروف الناقصة.',HM='اختر الإجابة الصحيحة.',HR='اقرأ القطعة ثم أجب عن السؤال.';
+/* spell: [word, pattern, missing]  |  mcq: [question, options, correct index] */
+var SUB={
+en:{n:'English',lang:'en-US',d:'الإنجليزية: نطق وحروف وقواعد وقراءة وكتابة',LV:[
+{n:'المستوى الأول',en:'Starter',m:15,d:'الأصوات والحروف، قواعد أساسية، وقطعة قصيرة',S:[
+{t:'الحروف المتحركة القصيرة',k:'s',i:[['cat','c_t','a'],['pen','p_n','e'],['pig','p_g','i'],['dog','d_g','o'],['sun','s_n','u']]},
+{t:'الحروف المتحركة الطويلة',k:'s',i:[['cake','c_ke','a'],['tree','tr__','ee'],['bike','b_ke','i'],['rose','r_se','o'],['cube','c_be','u']]},
+{t:'الحروف المركبة',k:'s',i:[['chat','__at','ch'],['ship','__ip','sh'],['bath','ba__','th'],['ring','ri__','ng'],['duck','du__','ck']]},
+{t:'القواعد',k:'m',h:HM,i:[
+['She ___ a student.',['is','are','am','be'],0],['I have two ___.',['book','a book','books','bookes'],2],
+['They ___ football every Friday.',['plays','play','playing','to play'],1],['This is ___ apple.',['a','an','the','two'],1],
+['He ___ a cat.',['have','has','haves','having'],1],['___ is your name?',['What','Who','Where','When'],0],
+['The book is ___ the table.',['on','at','to','from'],0],['We ___ at school now.',['is','am','are','be'],2]]},
+{t:'القراءة',k:'m',p:P1,h:HR,i:[
+['What is the dog\u2019s name?',['Sam','Max','Ben','Sara'],1],['What colour is the dog?',['Black','White','Brown','Grey'],2],
+['Where do they go every morning?',['To school','To the shop','To the beach','To the park'],3],
+['What does Sara do in the afternoon?',['She sleeps','She plays football','She does her homework','She goes to the park'],2],
+['Where does Max sleep in the afternoon?',['On the bed','Under the table','In the park','At school'],1]]},
+{t:'الكتابة',k:'w',w:6,h:'Write 3 sentences about yourself: your name, your age and what you like.'}]},
+{n:'المستوى الثاني',en:'Intermediate',m:20,d:'حروف مركبة، قواعد متوسطة، وقطعة بعشرة أسئلة',S:[
+{t:'الإملاء الصوتي',k:'s',i:[['rain','r__n','ai'],['boat','b__t','oa'],['night','n___t','igh'],['phone','__one','ph'],['whale','__ale','wh']]},
+{t:'القواعد',k:'m',h:HM,i:[
+['Yesterday we ___ to the park.',['go','goes','going','went'],3],['My brother is ___ than me.',['more tall','taller','tallest','tall'],1],
+['If it rains, we ___ at home.',['stayed','would stay','will stay','staying'],2],['There ___ many people at the party yesterday.',['was','is','were','be'],2],
+['I ___ my homework when the teacher came in.',['have done','was doing','am doing','do'],1],['She has worked here ___ three years.',['since','for','from','during'],1],
+['How ___ water do you drink every day?',['many','much','few','a lot'],1],['You ___ wear a seat belt in a car. It is the law.',['can','might','must','would'],2],
+['This is the girl ___ won the prize.',['who','which','whose','what'],0],['I am looking forward ___ you.',['to see','to seeing','seeing','see'],1]]},
+{t:'القراءة',k:'m',p:P2,h:HR,i:[
+['Where does Omar live?',['In a big city','In a small village in Egypt','Near the sea','In a school'],1],
+['How did Omar get books before the library?',['He bought them online','His friends gave them to him','He took a bus to the city','He wrote them'],2],
+['What did Omar\u2019s sister do?',['She built the shelves','She painted a sign','She taught the children','She collected books'],1],
+['How often did the bus come to the village?',['Every day','Twice a week','Once a month','Every hour'],1],
+['How many books did Omar collect in a month?',['About twenty','Exactly one hundred','More than two hundred','Only ten'],2],
+['Who came to the library first?',['The parents','The teachers','The children','The neighbours'],2],
+['How long can people keep a book?',['One day','Two weeks','One month','One year'],1],
+['Why was Omar often disappointed?',['The bus was expensive','He could not get new books easily','He did not like reading','His father was angry'],1],
+['What does \u201creturn it in good condition\u201d mean?',['Give it back without damage','Give it back very fast','Give it back with a gift','Keep it forever'],0],
+['What is the best title for the text?',['A Long Bus Trip','The Boy Who Built a Library','Omar\u2019s Favourite Sport','Painting a Sign'],1]]},
+{t:'الكتابة',k:'w',w:25,h:'Write 5 to 6 sentences about your best friend or your last holiday. Use capital letters and full stops.'}]},
+{n:'المستوى الثالث',en:'Upper-Intermediate',m:25,d:'إملاء صعب، قواعد متقدمة، وقطعة أكاديمية',S:[
+{t:'الإملاء الصوتي',k:'s',i:[['necessary','ne_essary','c'],['receive','rece_ve','i'],['separate','sep_rate','a'],['environment','envi__nment','ro'],['definitely','defin_tely','i']]},
+{t:'القواعد',k:'m',h:HM,i:[
+['This house ___ in 1950.',['built','was built','has built','is building'],1],['I wish I ___ more free time.',['have','will have','had','am having'],2],
+['If I had known, I ___ you.',['will tell','would tell','told','would have told'],3],['She said that she ___ to the party the next day.',['would go','goes','go','going'],0],
+['The man ___ car was stolen called the police.',['who','which','whose','whom'],2],['Hardly ___ the house when it began to rain.',['we left','had we left','did we leave','we had left'],1],
+['You ___ me earlier! Now it is too late.',['should have told','should told','must telling','would to tell'],0],['By the time we arrived, the film ___.',['starts','has started','had already started','was starting'],2],
+['He is not used to ___ up early.',['get','getting','got','gets'],1],['She insisted ___ paying for the meal.',['at','to','for','on'],3]]},
+{t:'القراءة',k:'m',p:P3,h:HR,i:[
+['What did people believe for centuries?',['The brain stops growing after childhood','The brain never changes','Sleep is not important','Adults learn faster than children'],0],
+['What is neuroplasticity?',['A kind of sleep','The brain\u2019s ability to change throughout life','A school subject','A brain disease'],1],
+['What happens when we learn a new skill?',['The brain becomes smaller','Brain cells stop working','Connections between brain cells become stronger','We forget old skills'],2],
+['Which kind of practice works best?',['One long session a month','Easy tasks only','Regular practice of challenging tasks','Practice without rest'],2],
+['Why is sleep important for learning?',['It makes us taller','The brain organises new information','It replaces practice','It prevents mistakes'],1],
+['\u201cMeasurable growth\u201d suggests that the growth ___.',['could be detected and measured','was very slow','was only a feeling','happened by accident'],0],
+['What did the juggling study show?',['Juggling is easy for the old','Older adults\u2019 brains can still change','Young people learn faster','Movement harms vision'],1],
+['What is the writer\u2019s main message?',['Only children can learn new skills','Sleep is more important than practice','Learning is possible at any age','Juggling is the best hobby'],2]]},
+{t:'الكتابة',k:'w',w:50,h:'Do you think students should use their phones in class? Write a short paragraph (7 to 8 sentences) giving your opinion and two reasons.'}]}]},
+math:{n:'الرياضيات',lang:'ar',rtl:true,d:'الحساب والجبر والهندسة من الابتدائي إلى الإعدادي',LV:[
+{n:'المستوى الأول',en:'Grades 1–3',m:10,d:'الجمع والطرح والضرب والقسمة والكسور البسيطة',S:[
+{t:'الحساب الأساسي',k:'n',h:'اكتب الناتج في خانة الإجابة.',i:[['{{34 + 28}} = ؟','62'],['{{81 − 47}} = ؟','34'],['{{6 × 7}} = ؟','42'],['{{56 ÷ 8}} = ؟','7'],['عدد مكوَّن من 4 مئات و3 عشرات و5 آحاد. ما هو؟','435']]},
+{t:'مسائل ومفاهيم',k:'m',h:HM,i:[['أي الأعداد التالية هو الأكبر؟',['{{348}}','{{384}}','{{438}}','{{483}}'],3],['اشترت سلمى 3 علب، في كل علبة 4 أقلام. كم قلمًا اشترت؟',['7','12','10','16'],1],['ما العدد التالي في النمط {{5, 10, 15, 20, …}}؟',['22','25','30','35'],1],['كم دقيقة في نصف ساعة؟',['15','30','45','60'],1],['أي كسر يساوي {{1/2}}؟',['{{1/3}}','{{2/4}}','{{3/4}}','{{1/4}}'],1]]}]},
+{n:'المستوى الثاني',en:'Grades 4–6',m:15,d:'الكسور العشرية والنسبة المئوية والمساحة والمتوسط',S:[
+{t:'الحساب والكسور',k:'n',h:'اكتب الناتج في خانة الإجابة. اكتب الكسر هكذا: 3/5',i:[['{{425 × 12}} = ؟','5100'],['{{0.6 + 0.25}} = ؟','0.85'],['{{2/5 + 1/5}} = ؟','3/5'],['ما هو {{15%}} من {{200}}؟','30'],['مستطيل طوله 12 سم وعرضه 5 سم. ما مساحته بالسنتيمتر المربع؟','60']]},
+{t:'مفاهيم ومسائل',k:'m',h:HM,i:[['أي الأعداد التالية هو الأصغر؟',['{{0.5}}','{{0.45}}','{{0.405}}','{{0.54}}'],2],['ما محيط مربع طول ضلعه 9 سم؟',['18 سم','27 سم','36 سم','81 سم'],2],['ما قيمة {{3 + 4 × 2}}؟',['14','11','10','24'],1],['ما المضاعف المشترك الأصغر للعددين {{4}} و{{6}}؟',['10','12','24','2'],1],['ما متوسط الأعداد {{4, 6, 8, 10}}؟',['6','7','8','28'],1]]}]},
+{n:'المستوى الثالث',en:'Grades 7–9',m:20,d:'المعادلات والمتباينات والميل ونظرية فيثاغورس',S:[
+{t:'الجبر والحساب',k:'n',h:'اكتب الناتج في خانة الإجابة.',i:[['حلّ المعادلة {{2x + 5 = 17}}. قيمة x تساوي؟','6'],['{{(−3) × (−4)}} = ؟','12'],['{{√144}} = ؟','12'],['{{2³ × 2²}} = ؟','32'],['ثمن 5 دفاتر 40 جنيهًا. كم ثمن 8 دفاتر بنفس السعر (بالجنيه)؟','64']]},
+{t:'الهندسة والمفاهيم',k:'m',h:HM,i:[['ما ميل المستقيم المار بالنقطتين {{(1, 2)}} و{{(3, 8)}}؟',['2','3','4','6'],1],['ما مجموع قياسات زوايا المثلث؟',['90°','180°','270°','360°'],1],['حلّ المتباينة {{3x − 4 > 11}} هو:',['{{x > 5}}','{{x < 5}}','{{x > 3}}','{{x > 15}}'],0],['إذا كان {{a = 3}} و{{b = −2}} فما قيمة {{a² − b}}؟',['7','11','5','13'],1],['مثلث قائم الزاوية ضلعاه القائمان 6 و8. ما طول الوتر؟',['10','14','12','7'],0]]}]}]},
+fr:{n:'Français',lang:'fr-FR',d:'الفرنسية: إملاء صوتي وقواعد وقراءة وكتابة (A1 إلى B1)',LV:[
+{n:'المستوى الأول',en:'A1',m:15,d:'مفردات وقواعد أساسية وقطعة قصيرة',S:[
+{t:'الإملاء الصوتي',k:'s',i:[['chat','__at','ch'],['maison','m__son','ai'],['merci','mer_i','c'],['fille','fi__e','ll'],['oiseau','ois___','eau']]},
+{t:'القواعد والمفردات',k:'m',h:HM,i:[['Je ___ Karim.',['suis','es','est','sommes'],0],['Elle ___ une pomme.',['mange','manges','mangeons','mangent'],0],['___ habites-tu ? — J’habite au Caire.',['Où','Qui','Quand','Comment'],0],['J’ai deux ___.',['frère','frères','frèrs','frere'],1],['J’ai ___ chat noir.',['un','une','la','les'],0],['Nous ___ au marché.',['vais','vas','va','allons'],3],['Mon père est ___.',['grande','grands','grand','grandes'],2],['Comment dit-on « thank you » en français ?',['Bonsoir','Merci','Au revoir','Pardon'],1]]},
+{t:'القراءة',k:'m',p:'Je m’appelle Léa. J’ai dix ans. J’habite à Paris avec ma mère, mon père et mon petit frère. Le samedi, nous allons au parc. J’aime jouer au football et lire des livres.',h:HR,i:[['Comment s’appelle la fille ?',['Léa','Lisa','Laura','Lola'],0],['Quel âge a-t-elle ?',['Huit ans','Dix ans','Douze ans','Sept ans'],1],['Avec qui habite-t-elle ?',['Avec ses grands-parents','Avec sa tante','Avec ses parents et son petit frère','Toute seule'],2],['Que fait-elle le samedi ?',['Elle va au parc avec sa famille','Elle va à l’école','Elle regarde la télévision','Elle dort toute la journée'],0]]},
+{t:'الكتابة',k:'w',w:6,h:'Écris trois phrases pour te présenter : ton nom, ton âge et ta ville.'}]},
+{n:'المستوى الثاني',en:'A2',m:20,d:'الماضي المركب والناقص وضمائر الوصل وقطعة عن رحلة',S:[
+{t:'الإملاء الصوتي',k:'s',i:[['beaucoup','b__ucoup','ea'],['chanson','chan_on','s'],['travail','trava__','il'],['enfant','enf__t','an']]},
+{t:'القواعد',k:'m',h:HM,i:[['Hier, nous ___ au cinéma.',['avons allé','sommes allés','sommes allé','avons allés'],1],['Hier, elle ___ ses devoirs avant de sortir.',['a fini','est fini','finit','finira'],0],['Si j’ai le temps, je ___ te voir.',['suis venu','viendrais','viendrai','venais'],2],['Le livre ___ j’ai acheté est intéressant.',['qui','que','où','dont'],1],['Hier, il ___ beau.',['fait','faisait','fera','ferait'],1],['Tu as des frères ? — Oui, j’___ ai deux.',['y','en','le','les'],1],['Elle est plus ___ que sa sœur.',['grand','grands','grande','grandes'],2],['Je ___ les courses quand tu as téléphoné.',['faisais','ferai','fais','faire'],0]]},
+{t:'القراءة',k:'m',p:'Samedi dernier, Marc est allé à Lyon avec ses amis. Ils ont pris le train à huit heures et sont arrivés à dix heures. Ils ont visité le vieux quartier, puis ils ont mangé dans un petit restaurant. Le soir, il a plu et ils sont rentrés en bus. Marc a trouvé la journée fatigante mais très agréable.',h:HR,i:[['Comment sont-ils allés à Lyon ?',['En voiture','En train','En bus','En avion'],1],['À quelle heure sont-ils arrivés ?',['À huit heures','À neuf heures','À dix heures','À midi'],2],['Qu’ont-ils fait après la visite ?',['Ils ont mangé au restaurant','Ils sont rentrés','Ils ont dormi','Ils ont pris le train'],0],['Quel temps a-t-il fait le soir ?',['Il a neigé','Il a plu','Il a fait chaud','Il y a eu du vent'],1],['Comment Marc a-t-il trouvé la journée ?',['Ennuyeuse','Fatigante mais agréable','Trop courte','Très froide'],1]]},
+{t:'الكتابة',k:'w',w:25,h:'Raconte ton dernier week-end en cinq phrases : ce que tu as fait, avec qui, où.'}]},
+{n:'المستوى الثالث',en:'B1',m:25,d:'التعبير عن الشعور والفرضية والنقل غير المباشر وقطعة نقاش',S:[
+{t:'الإملاء الصوتي',k:'s',i:[['appartement','appar_ement','t'],['connaissance','conn__ssance','ai'],['tellement','te__ement','ll'],['exactement','ex_ctement','a']]},
+{t:'القواعد',k:'m',h:HM,i:[['Je suis content que tu ___ là.',['es','sois','seras','serais'],1],['Je ne pense pas qu’il ___ raison.',['a','ait','avait','aura'],1],['Si j’avais plus de temps, je ___ davantage.',['lirai','lisais','lirais','lis'],2],['Le film ___ je t’ai parlé est sorti.',['que','qui','où','dont'],3],['Il a dit qu’il ___ le lendemain.',['viendrait','viens','vienne','venir'],0],['Hier, il pleuvait quand je ___ de la maison.',['sors','suis sorti','sortirai','sortirais'],1],['Bien qu’il ___ malade, il est venu.',['est','soit','serait','sera'],1],['Quand je suis arrivé, le film ___ déjà commencé.',['a','avais','avait','aurait'],2]]},
+{t:'القراءة',k:'m',p:'Depuis quelques années, de plus en plus de salariés travaillent à domicile. Cette pratique, appelée télétravail, permet d’économiser du temps de transport et d’organiser sa journée plus librement. Toutefois, certains employés se plaignent de l’isolement et de la difficulté à séparer vie privée et vie professionnelle. Les experts conseillent donc de fixer des horaires précis et de prévoir des pauses. Beaucoup d’entreprises choisissent aujourd’hui un système mixte : deux ou trois jours à la maison, le reste au bureau.',h:HR,i:[['Qu’est-ce que le télétravail ?',['Travailler à domicile','Travailler la nuit','Travailler à l’étranger','Travailler sans salaire'],0],['Quel est un avantage du télétravail ?',['Gagner plus d’argent','Économiser du temps de transport','Voir plus de collègues','Travailler moins d’heures'],1],['Quel problème signalent certains employés ?',['Le bruit du bureau','L’isolement','Le manque de travail','Le prix du train'],1],['Que conseillent les experts ?',['De travailler toute la journée','De fixer des horaires et de prévoir des pauses','De quitter l’entreprise','De ne jamais utiliser d’ordinateur'],1],['Que signifie « système mixte » ?',['Tout le temps au bureau','Tout le temps à la maison','En partie à la maison, en partie au bureau','Dans un autre pays'],2]]},
+{t:'الكتابة',k:'w',w:50,h:'Télétravail : pour ou contre ? Donne ton avis avec deux arguments.'}]}]},
+de:{n:'Deutsch',lang:'de-DE',d:'الألمانية: إملاء صوتي وقواعد وقراءة وكتابة (A1 إلى B1)',LV:[
+{n:'المستوى الأول',en:'A1',m:15,d:'مفردات وقواعد أساسية وقطعة قصيرة',S:[
+{t:'الإملاء الصوتي',k:'s',i:[['Haus','H__s','au'],['Schule','S__ule','ch'],['Mutter','Mu__er','tt'],['Freund','Fr__nd','eu'],['Wasser','Wa__er','ss']]},
+{t:'القواعد والمفردات',k:'m',h:HM,i:[['Ich ___ Ahmed.',['bin','bist','ist','sind'],0],['Er ___ einen Bruder.',['habe','hat','hast','haben'],1],['___ wohnst du? — In Kairo.',['Wo','Wer','Wann','Wie'],0],['Das ist ___ Buch.',['eine','ein','einen','einem'],1],['Wir ___ Fußball.',['spielt','spielst','spielen','spiele'],2],['Ich habe ___ Hund.',['ein','eine','einen','einem'],2],['Die Katze ist ___.',['klein','kleine','kleinen','kleinem'],0],['Wie sagt man “thank you” auf Deutsch?',['Bitte','Danke','Tschüss','Hallo'],1]]},
+{t:'القراءة',k:'m',p:'Ich heiße Lena und ich bin zehn Jahre alt. Ich wohne in Berlin mit meiner Mutter, meinem Vater und meinem Bruder. Am Samstag gehen wir in den Park. Ich spiele gern Fußball und lese Bücher.',h:HR,i:[['Wie heißt das Mädchen?',['Lena','Lea','Laura','Lisa'],0],['Wie alt ist Lena?',['Acht','Zehn','Zwölf','Sieben'],1],['Wo wohnt Lena?',['In Wien','In Hamburg','In Berlin','In Köln'],2],['Was macht Lena am Samstag?',['Sie geht mit ihrer Familie in den Park','Sie geht zur Schule','Sie schläft den ganzen Tag','Sie fährt nach Hause'],0]]},
+{t:'الكتابة',k:'w',w:6,h:'Schreibe drei Sätze über dich: Name, Alter und Stadt.'}]},
+{n:'المستوى الثاني',en:'A2',m:20,d:'الماضي التام والجمل الفرعية وقطعة عن رحلة',S:[
+{t:'الإملاء الصوتي',k:'s',i:[['Geschenk','Ge___enk','sch'],['Wetter','We__er','tt'],['Zeitung','Z__tung','ei'],['Flugzeug','Flug__ug','ze']]},
+{t:'القواعد',k:'m',h:HM,i:[['Gestern ___ wir ins Kino gegangen.',['haben','sind','waren','werden'],1],['Ich habe gestern einen Film ___.',['sehe','gesehen','sah','sehen'],1],['Wenn es regnet, ___ wir zu Hause.',['bleiben','bleibt','blieb','bleibst'],0],['Das ist der Mann, ___ ich gestern getroffen habe.',['der','den','dem','das'],1],['Ich warte ___ den Bus.',['an','auf','für','mit'],1],['Er ist ___ als sein Bruder.',['groß','größer','am größten','größte'],1],['Kannst du mir bitte ___?',['helfen','hilft','geholfen','half'],0],['Obwohl es regnet, ___ wir spazieren.',['gehen','gingen','gegangen','gehst'],0]]},
+{t:'القراءة',k:'m',p:'Am Samstag ist Tom mit seinen Freunden nach Hamburg gefahren. Sie sind um acht Uhr mit dem Zug abgefahren und um zehn Uhr angekommen. Zuerst haben sie die Altstadt besichtigt, danach haben sie in einem kleinen Restaurant gegessen. Am Abend hat es geregnet, deshalb sind sie mit dem Bus nach Hause gefahren. Tom fand den Tag anstrengend, aber sehr schön.',h:HR,i:[['Wie sind sie nach Hamburg gefahren?',['Mit dem Auto','Mit dem Zug','Mit dem Bus','Mit dem Flugzeug'],1],['Wann sind sie angekommen?',['Um acht Uhr','Um neun Uhr','Um zehn Uhr','Um Mitternacht'],2],['Was haben sie nach der Besichtigung gemacht?',['Sie haben im Restaurant gegessen','Sie sind nach Hause gefahren','Sie haben geschlafen','Sie haben eingekauft'],0],['Wie war das Wetter am Abend?',['Es hat geschneit','Es hat geregnet','Es war heiß','Es war windstill'],1],['Wie fand Tom den Tag?',['Langweilig','Anstrengend, aber sehr schön','Zu kurz','Sehr kalt'],1]]},
+{t:'الكتابة',k:'w',w:25,h:'Erzähle von deinem letzten Wochenende in fünf Sätzen.'}]},
+{n:'المستوى الثالث',en:'B1',m:25,d:'الشرط غير الواقعي والمبني للمجهول وقطعة نقاش',S:[
+{t:'الإملاء الصوتي',k:'s',i:[['Entschuldigung','Ents__uldigung','ch'],['Gesundheit','Ges__dheit','un'],['Erfahrung','Erfah__ng','ru'],['Verantwortung','Verantwor__ng','tu']]},
+{t:'القواعد',k:'m',h:HM,i:[['Wenn ich mehr Zeit ___, würde ich reisen.',['habe','hätte','hatte','haben'],1],['Wenn ich du ___, würde ich das nicht kaufen.',['war','wäre','bin','wurde'],1],['Das Haus ___ letztes Jahr gebaut.',['wird','wurde','wurden','worden'],1],['Ich interessiere mich ___ Musik.',['für','an','auf','über'],0],['Er hat vergessen, die Tür ___.',['abschließen','abzuschließen','abgeschlossen','abschließt'],1],['Je mehr ich lerne, ___ besser verstehe ich.',['wie','als','desto','so'],2],['Sie fragte, ___ ich Hilfe brauche.',['dass','ob','wenn','weil'],1],['Nachdem er gegessen ___, ging er spazieren.',['haben','hatte','war','wurde'],1]]},
+{t:'القراءة',k:'m',p:'In vielen deutschen Städten nimmt der Fahrradverkehr zu. Immer mehr Menschen fahren zur Arbeit mit dem Rad, weil es billig, gesund und umweltfreundlich ist. Die Städte reagieren darauf und bauen neue Radwege. Trotzdem klagen viele Radfahrer über gefährliche Kreuzungen und zu wenig Abstellplätze. Eine Umfrage zeigt, dass die meisten Menschen bereit wären, öfter Rad zu fahren, wenn die Wege sicherer wären.',h:HR,i:[['Warum fahren immer mehr Menschen Rad?',['Weil es billig, gesund und umweltfreundlich ist','Weil Autos verboten sind','Weil es immer sonnig ist','Weil Räder neu sind'],0],['Wie reagieren die Städte?',['Sie verbieten Autos','Sie bauen neue Radwege','Sie verkaufen Fahrräder','Sie schließen Kreuzungen'],1],['Worüber klagen viele Radfahrer?',['Über zu wenig Wind','Über gefährliche Kreuzungen und zu wenig Abstellplätze','Über zu billige Räder','Über neue Radwege'],1],['Was zeigt die Umfrage?',['Niemand will Rad fahren','Mehr Menschen würden Rad fahren, wenn die Wege sicherer wären','Alle fahren schon Rad','Autos sind sicherer'],1],['Was bedeutet “umweltfreundlich”?',['Gut für die Umwelt','Teuer','Sehr schnell','Gefährlich'],0]]},
+{t:'الكتابة',k:'w',w:50,h:'Sollte man in der Stadt weniger Auto fahren? Schreibe deine Meinung mit zwei Gründen.'}]}]}
+};
+var LV=[];
+SUB.en.cl={ph:'الفونكس',gr:'القواعد',rd:'القراءة'};SUB.fr.cl=SUB.de.cl={ph:'الإملاء الصوتي',gr:'القواعد',rd:'القراءة'};SUB.math.cl={nm:'الحساب',gr:'المفاهيم والمسائل'};
+Object.keys(SUB).forEach(function(k){SUB[k].LV.forEach(function(L){L.S.forEach(function(s){s.c=s.k==='s'?'ph':s.k==='n'?'nm':s.k==='w'?'wr':(s.p?'rd':'gr')})})});
+/*END*/
+var P={name:'',grade:'',res:{}},sub='',c=0,Q=[],n=0,ans=[],end=0,iv,tm,busy=false;
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.res&&!Array.isArray(sv.res))P=sv}catch(e){}
+function pn(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\s\-()]/g,'')}
+var WA='https://wa.me/201500080064';
+function RS(){return P.res[sub]||(P.res[sub]=[])}
+function setSub(k){sub=k;LV=SUB[k].LV;P.sub=k;save()}
+function fx(t){return String(t).replace(/\{\{(.+?)\}\}/g,'<bdi dir="ltr">$1</bdi>')}
+function cls(){return SUB[sub].rtl?'':' en'}
+function nz(v){v=String(v||'').replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u066B,]/g,'.').replace(/\s+/g,'').replace(/\u2212/g,'-');return /^-?\d*\.?\d+$/.test(v)?String(Number(v)):v}
+function nv(v){v=String(v||'').replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u066B,]/g,'.').replace(/\u2212/g,'-').replace(/\s+/g,'');var i=v.lastIndexOf('=');if(i>=0)v=v.slice(i+1);var m=v.match(/-?\d*\.?\d+(?:\/\d*\.?\d+)?/);if(!m)return NaN;var p=m[0].split('/');return p.length>1?(+p[0])/(+p[1]):+p[0]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(ms){var s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function say(w){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang=SUB[sub].lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function leave(on){window.onbeforeunload=on?function(e){e.preventDefault();e.returnValue=''}:null}
+function open_(l){return l===0||!!(RS()[l-1]&&RS()[l-1].p)}
+function place(){for(var i=0;i<3;i++){if(!(RS()[i]&&RS()[i].p))return LV[i].n+' ('+LV[i].en+')'+(RS()[i]?'':' - لم يُجرَ بعد')}return 'اجتاز المستويات الثلاثة: '+LV[2].n+' ('+LV[2].en+')'}
+document.getElementById('ex').onclick=function(){if(!busy||confirm('هل تريد الخروج؟ سيُلغى المستوى الحالي ولن تُحفظ إجاباته.')){leave(false);location.href='index.html'}};
+function paint(h){document.body.classList.toggle('run',busy);app.innerHTML=h;tick()}
+function tick(){if(!busy)return;var r=end-Date.now(),e=document.getElementById('tk');if(e){e.textContent=fmt(r);e.className='tk'+(r<120000?' low':'')}if(r<=0)fin(true)}
+var BD={en:'Aa',math:'∑',fr:'Fr',de:'De'};
+function picker(){paint('<h1>اختر المادة</h1><p class="lead">لكل مادة ثلاثة مستويات متدرجة، ولا يُفتح المستوى التالي إلا بعد اجتياز السابق.</p><div class="map map2">'+Object.keys(SUB).map(function(k){var r=P.res[k]||[],np=r.filter(function(x){return x&&x.p}).length;return '<div class="lvc"><span class="bdg">'+BD[k]+'</span><h3>'+SUB[k].n+'</h3><p>'+SUB[k].d+'<br>المستويات المجتازة: '+np+' من 3</p><button type="button" class="btn btn-p" data-s="'+k+'">'+(r.length?'متابعة':'ابدأ')+'</button></div>'}).join('')+'</div>');
+app.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){setSub(b.dataset.s);home()}})}
+function home(){busy=false;leave(false);clearInterval(iv);
+if(!P.name||!P.phone){paint('<h1>اختبار تحديد المستوى في الإنجليزية</h1><p class="lead">اختر المادة (الإنجليزية أو الرياضيات أو الفرنسية أو الألمانية). لكل مادة ثلاثة مستويات متدرجة. لا يُفتح المستوى التالي إلا بعد اجتياز السابق بنسبة 70% أو أكثر مع 50% على الأقل في كل مهارة، ولكل مستوى وقت محدد. اجلس في مكان هادئ وشغّل صوت الجهاز لأن الاختبار ينطق الكلمات. لا يمكن الرجوع إلى سؤال سابق.</p><div class="row"><div><label for="pn">اسم الطالب</label><input id="pn" required autocomplete="off"></div><div><label for="pg">الصف الدراسي</label><input id="pg" placeholder="مثال: الصف الخامس" autocomplete="off"></div><div style="grid-column:1/-1"><label for="pp">رقم ولي الأمر (واتساب)</label><input id="pp" required inputmode="tel" dir="ltr" placeholder="01XXXXXXXXX" autocomplete="off"></div></div><div class="actions"><button type="button" class="btn btn-p" id="go">متابعة</button></div>');
+document.getElementById('pn').value=P.name||'';document.getElementById('pg').value=P.grade||'';document.getElementById('pp').value=P.phone||'';
+document.getElementById('go').onclick=function(){var e=document.getElementById('pn'),ph=document.getElementById('pp'),pv=pn(ph.value);if(!e.value.trim()){e.reportValidity();return}if(!/^\+?\d{8,15}$/.test(pv)){ph.setCustomValidity('اكتب رقم هاتف صحيحًا');ph.reportValidity();ph.setCustomValidity('');return}P.name=e.value.trim();P.grade=document.getElementById('pg').value.trim();P.phone=pv;save();home()};return}
+if(!sub){picker();return}
+var any=RS().some(Boolean);
+paint('<h1>أهلًا يا '+'<span id="nm"></span></h1><p class="lead"><b>'+SUB[sub].n+'</b>: ابدأ بالمستوى الأول. كل مستوى يُفتح بعد اجتياز الذي قبله بنسبة 70% أو أكثر مع 50% على الأقل في كل مهارة.</p><div class="map">'+LV.map(function(L,l){var r=RS()[l],o=open_(l);
+return '<div class="lvc'+(r&&r.p?' pass':'')+(o?'':' lock')+'"><span class="num">'+(l+1)+'</span><span class="tag">'+(r&&r.p?'مجتاز':o?(r?'لم يُجتز بعد':'متاح'):'مغلق')+'</span><h3>'+L.n+' ('+L.en+')</h3><p>'+L.d+'<br>الوقت: '+L.m+' دقيقة'+(r?'<br>آخر درجة: '+r.sum+' / '+r.all:'')+'</p>'+(o?'<button type="button" class="btn '+(r&&r.p?'btn-g':'btn-p')+'" data-l="'+l+'">'+(r?'إعادة المستوى':'ابدأ المستوى')+'</button>':'<span class="cnt">يُفتح بعد اجتياز '+LV[l-1].n+'</span>')+'</div>'}).join('')+'</div>'+(any?'<p class="lead"><b>المستوى المقترح حاليًا:</b> '+place()+'</p><div class="actions"><button type="button" class="btn btn-p" id="sd">بطاقة النتيجة</button><a class="btn btn-g" href="index.html#booking">احجز الآن</a><button type="button" class="btn btn-g" id="nw">طالب جديد</button></div>':'<div class="actions"><button type="button" class="btn btn-g" id="nw">طالب جديد</button></div>'));
+document.getElementById('nm').textContent=P.name;
+app.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){begin(+b.dataset.l)}});
+var sd=document.getElementById('sd');if(sd)sd.onclick=showCard;
+document.getElementById('nw').onclick=function(){if(confirm('سيُحذف تقدم الطالب الحالي. هل تريد المتابعة؟')){P={name:'',grade:'',res:{}};sub='';save();home()}};
+var cs=document.createElement('button');cs.type='button';cs.className='btn btn-g';cs.textContent='تغيير المادة';cs.onclick=function(){sub='';P.sub='';save();home()};document.getElementById('nw').parentNode.appendChild(cs)}
+function build(l){var out=[];LV[l].S.forEach(function(s,a){if(s.k==='w'){out.push({s:a});return}
+sh(s.i).forEach(function(x){if(s.k!=='m')return out.push({s:a,x:x});
+var o=sh(x[1].map(function(t,i){return{t:t,c:i===x[2]}}));out.push({s:a,x:[x[0],o.map(function(z){return z.t}),o.findIndex(function(z){return z.c})]})})});return out}
+function begin(l){c=l;Q=build(l);n=0;ans=[];busy=true;leave(true);end=Date.now()+LV[l].m*60000;clearInterval(iv);iv=setInterval(tick,1000);ask()}
+function head(q){var L=LV[c],s=L.S[q.s];return '<div class="meta"><span>'+L.n+' · المرحلة '+(q.s+1)+' من '+L.S.length+': '+s.t+'</span><span><b class="tk" id="tk"></b> · '+(n+1)+' / '+Q.length+'</span></div><div class="bar"><i style="width:'+(n/Q.length*100)+'%"></i></div><p class="hint">'+(s.k==='w'?'اكتب فقرة قصيرة بالإنجليزية.':s.h||HS)+'</p>'}
+function nx(){return '<div class="actions"><button type="button" class="btn btn-p" id="nx" disabled>'+(n===Q.length-1?'إنهاء المستوى':'التالي')+'</button></div>'}
+function go(v){ans[n]=v;n++;window.scrollTo(0,0);n<Q.length?ask():fin(false)}
+function ask(){var q=Q[n],s=LV[c].S[q.s],b;clearTimeout(tm);
+if(s.k==='s')return spell(q);if(s.k==='w')return write(q,s);if(s.k==='n')return numq(q);
+b='<p class="q'+cls()+'" id="qt">'+fx(q.x[0])+'</p><div class="opts" role="radiogroup" aria-labelledby="qt">'+q.x[1].map(function(o,k){return '<label class="opt"><input type="radio" name="o" value="'+k+'"> '+fx(o)+'</label>'}).join('')+'</div>'+nx();
+if(s.p)b='<div class="rd"><div class="passage en">'+s.p.split('\n\n').map(function(t){return '<p>'+t+'</p>'}).join('')+'</div><div>'+b+'</div></div>';
+paint(head(q)+b);var nb=document.getElementById('nx');
+app.querySelectorAll('input[name=o]').forEach(function(r){r.onchange=function(){nb.disabled=false}});
+nb.onclick=function(){go(+app.querySelector('input[name=o]:checked').value)}}
+function spell(q){var w=q.x[0],p=q.x[1],m=q.x[2].length;
+paint(head(q)+'<div class="word" id="pw"></div><p class="lead center">اضغط على زر الاستماع، ثم اكتب الحروف الناقصة. ستسمع الكلمة التي كتبتها.</p><div class="actions" style="justify-content:center"><button type="button" class="btn btn-g" id="sp">استمع للكلمة</button></div><div class="center" style="margin-top:16px"><label for="pi" style="position:absolute;left:-9999px">الحروف الناقصة</label><input id="pi" class="pi" maxlength="'+m+'" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'+nx());
+var pi=document.getElementById('pi'),pw=document.getElementById('pw'),nb=document.getElementById('nx');
+function show(){var v=pi.value.toLowerCase().replace(/[^a-z\u00df\u00e0-\u00ff]/g,'');pw.innerHTML=p.replace(/_+/,'<b>'+(v+new Array(m+1).join('_')).slice(0,m)+'</b>');return v}
+show();pi.focus();
+document.getElementById('sp').onclick=function(){say(w);pi.focus()};
+pi.oninput=function(){var v=show();nb.disabled=v.length<m;clearTimeout(tm);if(v.length===m)tm=setTimeout(function(){say(p.replace(/_+/,v))},350)};
+pi.onkeydown=function(e){if(e.key==='Enter'&&!nb.disabled)nb.click()};
+nb.onclick=function(){go(pi.value.trim().toLowerCase())};
+setTimeout(function(){say(w)},300)}
+function numq(q){paint(head(q)+'<p class="q" id="qt">'+fx(q.x[0])+'</p><div><label for="ni" style="position:absolute;left:-9999px">الإجابة</label><input id="ni" class="pi" style="width:240px;letter-spacing:2px" autocomplete="off" dir="ltr" placeholder="الإجابة"></div>'+nx());
+var ni=document.getElementById('ni'),nb=document.getElementById('nx');ni.focus();
+ni.oninput=function(){nb.disabled=!ni.value.trim()};ni.onkeydown=function(e){if(e.key==='Enter'&&!nb.disabled)nb.click()};nb.onclick=function(){go(ni.value.trim())}}
+function write(q,s){
+paint(head(q)+'<p class="q en">'+s.h+'</p><textarea id="wt" class="en" rows="8" aria-label="Your writing"></textarea><div class="cnt" id="wc">0 words (minimum '+s.w+')</div>'+nx());
+var t=document.getElementById('wt'),nb=document.getElementById('nx');
+t.oninput=function(){var k=t.value.trim()?t.value.trim().split(/\s+/).length:0;document.getElementById('wc').textContent=k+' words (minimum '+s.w+')';nb.disabled=k<s.w;ans[n]=t.value.trim()};
+nb.onclick=function(){go(t.value.trim())}}
+function ok(q,k){var s=LV[c].S[q.s];return s.k==='s'?String(ans[k]||'').trim().toLowerCase()===q.x[2]:s.k==='m'?ans[k]===q.x[2]:s.k==='n'?Math.abs(nv(ans[k])-nv(q.x[1]))<1e-9:false}
+function fin(to){clearInterval(iv);clearTimeout(tm);try{speechSynthesis.cancel()}catch(e){}busy=false;leave(false);
+var L=LV[c],sc=[],tot=[],sum=0,all=0,w='';
+L.S.forEach(function(s,a){sc[a]=0;tot[a]=s.i?s.i.length:0});
+Q.forEach(function(q,k){if(ok(q,k))sc[q.s]++;if(L.S[q.s].k==='w')w=String(ans[k]||'')});
+L.S.forEach(function(s,a){if(s.k!=='w'){sum+=sc[a];all+=tot[a]}});
+var cat={},weak=[];
+Q.forEach(function(q,k){var s=L.S[q.s];if(s.k==='w')return;var v=cat[s.c]||(cat[s.c]=[0,0,0]);v[1]++;if(ok(q,k))v[0]++;else if(ans[k]===undefined||ans[k]==='')v[2]++});
+Object.keys(cat).forEach(function(k){if(cat[k][0]<Math.ceil(cat[k][1]*.5))weak.push(k)});
+RS()[c]={sum:sum,all:all,p:sum>=Math.ceil(all*.7)&&!weak.length,sc:sc,tot:tot,w:w,cat:cat,weak:weak};save();result(to)}
+function catHTML(r,L){var cl=SUB[sub].cl;return Object.keys(r.cat||{}).map(function(k){var v=r.cat[k],det=L.S.map(function(s,a){return s.c===k?s.t+' '+r.sc[a]+'/'+r.tot[a]:''}).filter(Boolean);
+return '<li class="'+(r.weak&&r.weak.indexOf(k)>=0?'weak':'')+'"><span><b class="cl">'+cl[k]+'</b><small>صحيحة '+v[0]+' · خاطئة '+(v[1]-v[0])+(v[2]?' (منها '+v[2]+' بلا إجابة)':'')+(det.length>1?'<br>'+det.join(' · '):'')+'</small></span><b>'+v[0]+' / '+v[1]+'</b></li>'}).join('')}
+function why(r){if(r.p)return '';var cl=SUB[sub].cl,m=(r.weak||[]).map(function(k){return cl[k]}),a=[];if(r.sum<Math.ceil(r.all*.7))a.push('الدرجة الكلية أقل من المطلوب');if(m.length)a.push('درجة ('+m.join(' و')+') أقل من 50%');return '<p class="why">لم يُجتز المستوى: '+a.join('، ')+'.</p>'}
+function result(to){var L=LV[c],r=RS()[c],last=c===2;
+paint('<h1>'+(r.p?'اجتزت '+L.n:'انتهى '+L.n)+'</h1>'+(to?'<p class="lead">انتهى الوقت، وحُسبت الإجابات المكتملة فقط.</p>':'')+'<div class="ring" style="--p:'+Math.round(r.sum/r.all*100)+'"><b class="score">'+r.sum+' / '+r.all+'</b></div><span class="lvl '+(r.p?'ok':'no')+'">'+(r.p?'مجتاز':'لم يُجتز')+' (المطلوب '+Math.ceil(r.all*.7)+' ومهارة لا تقل عن 50%)</span><ul class="res">'+catHTML(r,L)+'</ul>'+why(r)+'<p class="lead" style="margin-top:16px">'+(r.p?(last?'اجتزت المستويات الثلاثة. نراجع كتابتك ونتواصل معك لتأكيد المجموعة المناسبة.':'تم فتح '+LV[c+1].n+'. أرسل نتيجتك إلينا الآن أو تابع الاختبار.'):'مستواك المبدئي هو '+L.n+'. نراجع كتابتك ونرشح لك المجموعة المناسبة، ويمكنك إعادة المستوى متى شئت.')+' الكتابة يراجعها المعلم ولا تدخل في الدرجة.</p><div class="actions">'+(r.p&&!last?'<button type="button" class="btn btn-p" id="nl">ابدأ '+LV[c+1].n+'</button>':'')+(r.p?'':'<button type="button" class="btn btn-g" id="rt">إعادة المستوى</button>')+'<button type="button" class="btn btn-g" id="mp">خريطة المستويات</button></div>'+cardUI());
+var a=document.getElementById('nl');if(a)a.onclick=function(){begin(c+1)};
+a=document.getElementById('rt');if(a)a.onclick=function(){begin(c)};
+document.getElementById('mp').onclick=home;makeCard()}
+function msgText(){var m='نتيجة اختبار تحديد المستوى - أكاديمية سيليا\n\nاسم الطالب: '+P.name+'\nالصف: '+(P.grade||'لم يُذكر')+'\nالمادة: '+SUB[sub].n+'\nرقم ولي الأمر: '+(P.phone||'')+'\nالمستوى المقترح: '+place();
+LV.forEach(function(L,l){var r=RS()[l];if(!r)return;m+='\n\n'+L.n+': '+r.sum+'/'+r.all+' ('+(r.p?'مجتاز':'لم يُجتز')+')';
+Object.keys(r.cat||{}).forEach(function(k){var v=r.cat[k];m+='\n- '+SUB[sub].cl[k]+': صحيحة '+v[0]+' من '+v[1]+' (خاطئة '+(v[1]-v[0])+')'});if(r.weak&&r.weak.length)m+='\nنقاط الضعف: '+r.weak.map(function(k){return SUB[sub].cl[k]}).join('، ');
+if(r.w)m+='\nالكتابة: '+r.w.slice(0,450)});
+return m}
+function send(){window.open(WA+'?text='+encodeURIComponent(msgText()),'_blank')}
+function cardUI(){return '<div class="cardbox" id="cb"><p class="lead center">جارٍ تجهيز بطاقة النتيجة…</p></div>'}
+function showCard(){paint('<h1>بطاقة النتيجة</h1><p class="lead">هذه بطاقتك بهوية الأكاديمية. نزّلها أو أرسلها إلينا على واتساب.</p>'+cardUI()+'<div class="actions"><button type="button" class="btn btn-g" id="bk">رجوع</button></div>');document.getElementById('bk').onclick=home;makeCard()}
+var logoImg=null;
+function loadLogo(){return new Promise(function(r){var i=new Image();i.onload=function(){logoImg=i;r()};i.onerror=function(){r()};i.src='top-image.png'})}
+function drawCard(){
+var cv=document.createElement('canvas');cv.width=1080;cv.height=1440;var x=cv.getContext('2d'),W=1080;
+var HF="'El Messiri','IBM Plex Sans Arabic',serif",BF="'IBM Plex Sans Arabic',sans-serif";
+function T(t,px,py,wt,size,fam,col,al,dir,mw){t=String(t);var s=size;x.direction=dir||'rtl';x.textAlign=al||'right';x.fillStyle=col;do{x.font=wt+' '+s+'px '+fam;s-=2}while(mw&&x.measureText(t).width>mw&&s>16);x.fillText(t,px,py)}
+function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+x.fillStyle='#F5F3EE';x.fillRect(0,0,W,1440);
+var g=x.createLinearGradient(0,0,0,360);g.addColorStop(0,'#0D0F12');g.addColorStop(1,'#181C23');x.fillStyle=g;x.fillRect(0,0,W,360);
+[[190,90,420],[950,0,380]].forEach(function(c){var r=x.createRadialGradient(c[0],c[1],0,c[0],c[1],c[2]);r.addColorStop(0,'rgba(201,162,75,.30)');r.addColorStop(1,'rgba(201,162,75,0)');x.fillStyle=r;x.fillRect(0,0,W,360)});
+x.fillStyle='#C9A24B';x.fillRect(0,360,W,6);
+x.save();x.beginPath();x.arc(W-140,140,76,0,7);x.closePath();x.fillStyle='#0D0F12';x.fill();x.clip();
+if(logoImg){var k=Math.min(152/logoImg.width,152/logoImg.height);x.drawImage(logoImg,W-140-logoImg.width*k/2,140-logoImg.height*k/2,logoImg.width*k,logoImg.height*k)}else{T('S',W-140,170,'700',90,HF,'#E8CC82','center','ltr')}
+x.restore();x.beginPath();x.arc(W-140,140,76,0,7);x.lineWidth=5;x.strokeStyle='#C9A24B';x.stroke();
+T('أكاديمية سيليا التعليمية',W-250,140,'700',58,HF,'#E8CC82','right','rtl',680);
+T('بطاقة نتيجة اختبار تحديد المستوى',W-250,205,'500',30,BF,'#C9C5BA','right','rtl',680);
+x.save();x.shadowColor='rgba(13,15,18,.20)';x.shadowBlur=40;x.shadowOffsetY=14;x.fillStyle='#fff';rr(50,300,980,1010,36);x.fill();x.restore();
+var np=RS().filter(function(r){return r&&r.p}).length,F=[['اسم الطالب',P.name],['الصف الدراسي',P.grade||'—'],['رقم ولي الأمر',P.phone||'—','ltr'],['المادة',SUB[sub].n],['تاريخ الاختبار',new Date().toLocaleDateString('en-GB'),'ltr'],['المستويات المجتازة',np+' من 3']];
+F.forEach(function(f,i){var bx=i%2?90:560,by=340+Math.floor(i/2)*126;x.fillStyle='#FBF9F3';rr(bx,by,430,108,20);x.fill();x.lineWidth=2;x.strokeStyle='#E3DFD3';x.stroke();
+T(f[0],bx+406,by+38,'500',24,BF,'#5E6570','right','rtl');T(f[1],bx+406,by+84,'700',34,BF,'#14171C','right',f[2]||'rtl',382)});
+var bg=x.createLinearGradient(90,0,990,0);bg.addColorStop(0,'#C9A24B');bg.addColorStop(1,'#E8CC82');x.fillStyle=bg;rr(90,730,900,150,28);x.fill();
+T('المستوى المقترح',540,782,'600',26,BF,'#14171C','center','rtl');T(place().replace(' - لم يُجرَ بعد',''),540,846,'700',46,HF,'#0D0F12','center','rtl',840);
+T('نتائج المستويات',990,935,'700',32,HF,'#14171C','right','rtl');
+LV.forEach(function(L,i){var r=RS()[i],y0=952+i*100,st=r?(r.p?'مجتاز':'لم يُجتز'):(open_(i)?'لم يُجرَ بعد':'مغلق'),col=r?(r.p?'#2E7D5B':'#B3261E'):'#5E6570';
+x.fillStyle='#fff';rr(90,y0,900,88,20);x.fill();x.lineWidth=2;x.strokeStyle='#E3DFD3';x.stroke();
+if(r&&r.cat)T(Object.keys(r.cat).map(function(k){return SUB[sub].cl[k]+' '+r.cat[k][0]+'/'+r.cat[k][1]}).join(' · '),520,y0+74,'500',20,BF,'#5E6570','right','rtl',262);T(L.n+' ('+L.en+')',966,y0+38,'600',27,BF,'#14171C','right','rtl',430);T(st,966,y0+72,'600',23,BF,col,'right','rtl');
+if(r){T(r.sum+'/'+r.all,114,y0+58,'700',38,HF,'#14171C','left','ltr');x.fillStyle='#E3DFD3';rr(260,y0+38,260,12,6);x.fill();x.fillStyle='#C9A24B';rr(260,y0+38,Math.max(12,260*r.sum/r.all),12,6);x.fill()}else{T('—',114,y0+58,'700',38,HF,'#A8A396','left','ltr')}});
+T('النتيجة مبدئية، والكتابة يراجعها المعلم قبل تأكيد المستوى.',540,1292,'500',23,BF,'#5E6570','center','rtl',860);
+x.fillStyle='#0D0F12';x.fillRect(0,1340,W,100);x.fillStyle='#C9A24B';x.fillRect(0,1340,W,4);
+T('أكاديمية سيليا التعليمية · منذ 2017',540,1402,'600',30,HF,'#E8CC82','center','rtl');
+return cv}
+async function makeCard(){var box=document.getElementById('cb');if(!box)return;
+try{try{await Promise.all([document.fonts.load("700 40px 'El Messiri'",'أكاديمية Aa'),document.fonts.load("600 30px 'IBM Plex Sans Arabic'",'أكاديمية Aa'),loadLogo()])}catch(e){}
+if(!box.isConnected)return;var cv=drawCard(),blob;try{blob=await new Promise(function(r){cv.toBlob(r,'image/png')})}catch(e){logoImg=null;cv=drawCard();blob=await new Promise(function(r){cv.toBlob(r,'image/png')})}
+if(!blob)throw 0;if(!box.isConnected)return;
+var url=URL.createObjectURL(blob),fn='celia-result-'+P.name.replace(/[^\w\u0600-\u06FF]+/g,'-')+'.png',file;try{file=new File([blob],fn,{type:'image/png'})}catch(e){}
+var cs=file&&navigator.canShare&&navigator.canShare({files:[file]});
+box.innerHTML='<img class="cardimg" alt="بطاقة نتيجة اختبار تحديد المستوى" src="'+url+'"><div class="actions"><button type="button" class="btn btn-p" id="dl">تنزيل الصورة</button><button type="button" class="btn btn-wa" id="wa">إرسال إلى واتساب الأكاديمية</button>'+(cs?'<button type="button" class="btn btn-g" id="sh">مشاركة الصورة</button>':'')+'</div><p class="cnt center">زر واتساب يُنزِّل الصورة ثم يفتح محادثة الأكاديمية مع رسالة جاهزة. أرفق الصورة من زر المرفقات واضغط إرسال، فواتساب لا يسمح للمواقع بإرفاق الصور تلقائيًا.</p>';
+function dl(){var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+box.querySelector('#dl').onclick=dl;
+box.querySelector('#wa').onclick=function(){dl();window.open(WA+'?text='+encodeURIComponent(msgText()),'_blank')};
+var sh=box.querySelector('#sh');if(sh)sh.onclick=function(){navigator.share({files:[file],text:msgText()}).catch(function(){})}
+}catch(e){box.innerHTML='<p class="lead">تعذّر إنشاء الصورة على هذا الجهاز. يمكنك إرسال النتيجة نصًا.</p><div class="actions"><button type="button" class="btn btn-wa" id="wtx">إرسال النتيجة نصًا على واتساب</button></div>';var wb=box.querySelector('#wtx');if(wb)wb.onclick=send}}
+
+if(P.sub&&SUB[P.sub])setSub(P.sub);
+home();
+})();
+</script>
+</body>
+</html>
