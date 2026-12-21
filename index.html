@@ -251,16 +251,16 @@ dialog#gm iframe{flex:1;width:100%;border:0;background:#fff}
 .container{padding:0 18px}
 .nav .container{height:58px;gap:12px}.brand img{width:40px;height:40px}.brand span{font-size:1rem}.nav .btn{padding:8px 16px;font-size:.88rem}
 .hero{padding:26px 0 30px}
-.hero .container{display:grid;grid-template-columns:minmax(0,1fr) 98px;grid-template-areas:"h a" "p p" "c c" "f f";gap:0 14px;align-items:center}
+.hero .container{display:grid;grid-template-columns:minmax(0,1fr) 98px;grid-template-areas:"h h" "p a" "c c" "f f";gap:0 14px;align-items:center}
 .hero .container>div:first-child{display:contents}
-.hero h1{grid-area:h;font-size:1.75rem;line-height:1.4}
+.hero h1{grid-area:h;font-size:clamp(1.15rem,7vw,1.9rem);line-height:1.5;white-space:nowrap;margin-bottom:10px}.hero h1 br{display:none}
 .arch{grid-area:a;max-width:none;width:98px;margin:0;padding:5px;border-width:1.5px;border-radius:49px 49px 10px 10px;animation:none}
 .arch::before{inset:-10px;border-radius:60px 60px 20px 20px}
 .arch-in{border-radius:44px 44px 6px 6px}.arch-in img{width:92%}.arch .seal{display:none}
-.hero p{grid-area:p;font-size:.98rem;line-height:1.75;margin:14px 0 18px;max-width:none}
-.hero-cta{grid-area:c;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hero-cta .btn{padding:12px 8px;font-size:.9rem;gap:7px;border-radius:10px}
-.hero-facts{grid-area:f;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px;margin-top:20px;padding-top:14px;font-size:.78rem}
+.hero p{grid-area:p;font-size:.98rem;line-height:1.75;margin:0;max-width:none}
+.hero-cta{grid-area:c;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"b m" "t t";gap:10px;margin-top:18px}.hero-cta a:nth-child(1){grid-area:b}.hero-cta a:nth-child(2){grid-area:t}.hero-cta a:nth-child(3){grid-area:m}
+.hero-cta .btn{padding:12px 8px;font-size:.9rem;gap:7px;border-radius:10px;white-space:nowrap}
+.hero-facts{grid-area:f;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px;margin-top:20px;padding-top:14px;font-size:clamp(.62rem,3.2vw,.8rem);white-space:nowrap}
 .hero-facts i{margin-inline-end:5px}
 .sym{font-size:1.6rem!important}
 .ticker{font-size:.95rem}.ticker span{padding:8px 18px;gap:18px}
@@ -301,10 +301,10 @@ footer{padding:40px 0 22px}.foot{gap:28px}
 <div class="progress" id="prog"></div>
 <header class="hero" id="top"><span class="sym" aria-hidden="true" style="top:6%;inset-inline-start:12%">+</span><span class="sym" aria-hidden="true" style="top:14%;inset-inline-start:70%">π</span><span class="sym" aria-hidden="true" style="top:24%;inset-inline-start:40%">A</span><span class="sym" aria-hidden="true" style="top:38%;inset-inline-start:6%">٧</span><span class="sym" aria-hidden="true" style="top:48%;inset-inline-start:88%">÷</span><span class="sym" aria-hidden="true" style="top:62%;inset-inline-start:30%">b</span><span class="sym" aria-hidden="true" style="top:72%;inset-inline-start:76%">∑</span><span class="sym" aria-hidden="true" style="top:80%;inset-inline-start:10%">×</span><span class="sym" aria-hidden="true" style="top:88%;inset-inline-start:52%">Z</span><span class="sym" aria-hidden="true" style="top:30%;inset-inline-start:92%">٣</span><div class="container">
 <div>
-<h1>قيمنا هويتنا،<br>وتميّزنا رسالتنا</h1>
+<h1><br>أمانة • إتقان • نجاح</h1>
 <p>دعم أكاديمي متكامل للمناهج العربية والخليجية واللغات والحاسوب، بأعلى جودة ومتابعة مستمرة.</p>
-<div class="hero-cta"><a href="#booking" class="btn btn-accent"><i class="fa-solid fa-graduation-cap"></i> ابدأ الحجز الآن</a><a href="https://wa.me/201202328529" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> تحدث مع الإدارة</a><a href="placement.html" class="btn btn-ghost"><i class="fa-solid fa-clipboard-check"></i> اختبارات تحديد مستوى</a></div>
-<div class="hero-facts"><span><i class="fa-solid fa-calendar-check"></i>منذ 2017</span><span><i class="fa-solid fa-video"></i>أونلاين وحضوري</span><span><i class="fa-solid fa-earth-africa"></i>ندعم مناهج الخليج، وقريبًا بعض الدول الأوروبية</span></div>
+<div class="hero-cta"><a href="#booking" class="btn btn-accent"><i class="fa-solid fa-graduation-cap"></i> ابدأ الحجز الآن</a><a href="placement.html" class="btn btn-ghost"><i class="fa-solid fa-clipboard-check"></i> اختبارات تحديد مستوى</a><a href="https://wa.me/201202328529" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> تحدث مع الإدارة</a></div>
+<div class="hero-facts"><span><i class="fa-solid fa-calendar-check"></i>منذ 2017</span><span><i class="fa-solid fa-video"></i>أونلاين وحضوري</span><span><i class="fa-solid fa-earth-africa"></i>ندعم مناهج الخليج</span></div>
 </div>
 <div class="arch"><div class="arch-in"><img src="logo.png" alt="طلاب أكاديمية سيليا" fetchpriority="high" decoding="async"></div><img class="seal" src="top-image.png" alt="شعار أكاديمية سيليا"></div>
 </div></header>
