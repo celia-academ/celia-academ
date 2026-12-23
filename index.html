@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أكاديمية سيليا التعليمية | دعم المناهج العربية والخليجية واللغات</title>
 <meta name="description" content="أكاديمية سيليا التعليمية: دروس أونلاين وحضورية للمناهج المصرية والسعودية والإماراتية والقطرية والكويتية، مع كراسات اللغات وICDL والبرمجة ومتابعة دورية لأولياء الأمور.">
@@ -240,6 +242,10 @@ dialog#gm iframe{flex:1;width:100%;border:0;background:#fff}
 .contact-wrap .contact-card .btn{margin-top:auto!important;width:100%;min-height:52px}
 .contact-wrap .contact-card .num-row:last-of-type{margin-bottom:26px}
 @media(max-width:760px){.contact-wrap{padding:60px 0 68px}.contact-wrap .contact-grid{grid-template-columns:minmax(0,1fr)}.contact-wrap .contact-card{padding:26px 20px}.contact-wrap .contact-card .hint{min-height:0}.num-row .nr b{font-size:1.15rem}}
+.contact-wrap .contact-card.careers{grid-column:1/-1;align-items:center;text-align:center}
+.contact-wrap .careers .btn{margin-top:10px!important;max-width:360px}
+.careers-mail{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+.careers-mail a{display:inline-block;direction:ltr;font-weight:600;color:var(--primary);text-decoration:underline;overflow-wrap:anywhere;user-select:all}
 .fcol .h2nd{margin-top:22px}
 .fc li{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .fc li:last-child{border-bottom:0}
@@ -851,12 +857,15 @@ footer{padding:40px 0 22px}.foot{gap:28px}
 <a class="num-row" href="https://wa.me/966544901408" target="_blank" rel="noopener"><span class="nr"><span>من داخل المملكة العربية السعودية</span><b>+966 54 490 1408</b></span><i class="fa-brands fa-whatsapp"></i></a>
 <a class="num-row" href="https://wa.me/201500080064" target="_blank" rel="noopener"><span class="nr"><span>من داخل مصر</span><b>+20 150 008 0064</b></span><i class="fa-brands fa-whatsapp"></i></a>
 <a class="btn btn-accent" style="margin-top:18px" href="https://wa.me/966544901408" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> أرسل شكوى أو اقتراحاً</a></div>
+<div class="glass-card contact-card careers" id="careers"><span class="ci"><i class="fa-solid fa-chalkboard-user"></i></span><h3>انضم إلى فريق المعلمين</h3><p class="hint">أرسل سيرتك الذاتية (CV) على بريد الأكاديمية، واذكر المادة التي تدرّسها وسنوات خبرتك. لا تنسَ إرفاق الملف بالرسالة.</p>
+<a class="btn btn-accent" id="cv-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=celiaacademy@hotmail.com&amp;su=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%85%D8%B9%D9%84%D9%85%20-%20CV" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i> أرسل سيرتك الذاتية</a>
+<p class="careers-mail">أو راسلنا على: <a href="mailto:celiaacademy@hotmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%85%D8%B9%D9%84%D9%85%20-%20CV">celiaacademy@hotmail.com</a></p></div>
 </div></div></section>
 <footer><div class="container">
 <div class="foot">
 <div><img src="top-image.png" alt="شعار أكاديمية سيليا" loading="lazy"><p>أكاديمية سيليا التعليمية: قيمنا هويتنا، وتميّزنا رسالتنا.</p>
 <div class="footer-socials"><a href="#" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="إنستجرام"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="يوتيوب"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="تيك توك"><i class="fa-brands fa-tiktok"></i></a></div></div>
-<div><h4>روابط سريعة</h4><ul><li><a href="#course">الكراسات</a></li><li><a href="#curriculum">المناهج</a></li><li><a href="#booking">طلب الحجز</a></li><li><a href="#games">الألعاب التعليمية</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></div>
+<div><h4>روابط سريعة</h4><ul><li><a href="#course">الكراسات</a></li><li><a href="#curriculum">المناهج</a></li><li><a href="#booking">طلب الحجز</a></li><li><a href="#games">الألعاب التعليمية</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#careers">وظائف المعلمين</a></li></ul></div>
 <div class="fcol"><h4>تواصل معنا</h4>
 <ul class="fc">
 <li><span>الحجز والتسجيل</span><a href="https://wa.me/201202328529" target="_blank" rel="noopener">+20 120 232 8529</a></li>
@@ -1128,6 +1137,10 @@ var t=document.createElement('div');t.className='toast';t.setAttribute('role','s
 if(f)f.addEventListener('submit',function(){if(!f.checkValidity())return;st('r');
 t.textContent='فتحنا واتساب ومعه بيانات طلبك. اضغط إرسال هناك لإتمام الحجز.';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},6000)});
 })();
+</script>
+<script>
+/* على الهاتف يفتح mailto تطبيق البريد (مثل Gmail) مباشرة */
+if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){var cv=document.getElementById('cv-btn');cv.href='mailto:celiaacademy@hotmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%85%D8%B9%D9%84%D9%85%20-%20CV';cv.removeAttribute('target');}
 </script>
 </body>
 </html>
