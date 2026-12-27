@@ -309,7 +309,7 @@ footer{padding:40px 0 22px}.foot{gap:28px}
 <div>
 <h1><br>أمانة • إتقان • نجاح</h1>
 <p>دعم أكاديمي متكامل للمناهج العربية والخليجية واللغات والحاسوب، بأعلى جودة ومتابعة مستمرة.</p>
-<div class="hero-cta"><a href="#booking" class="btn btn-accent"><i class="fa-solid fa-graduation-cap"></i> ابدأ الحجز الآن</a><a href="placement.html" class="btn btn-ghost"><i class="fa-solid fa-clipboard-check"></i> اختبارات تحديد مستوى</a><a href="https://wa.me/201202328529" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> تحدث مع الإدارة</a></div>
+<div class="hero-cta"><a href="https://github.com/celia-academ/celia-app/releases/latest/download/celia.apk" class="btn btn-accent">📲 حمّل تطبيق سيليا</a><a href="#booking" class="btn btn-accent"><i class="fa-solid fa-graduation-cap"></i> ابدأ الحجز الآن</a><a href="placement.html" class="btn btn-ghost"><i class="fa-solid fa-clipboard-check"></i> اختبارات تحديد مستوى</a><a href="https://wa.me/201202328529" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> تحدث مع الإدارة</a></div>
 <div class="hero-facts"><span><i class="fa-solid fa-calendar-check"></i>منذ 2017</span><span><i class="fa-solid fa-video"></i>أونلاين وحضوري</span><span><i class="fa-solid fa-earth-africa"></i>ندعم مناهج الخليج</span></div>
 </div>
 <div class="arch"><div class="arch-in"><img src="logo.png" alt="طلاب أكاديمية سيليا" fetchpriority="high" decoding="async"></div><img class="seal" src="top-image.png" alt="شعار أكاديمية سيليا"></div>
@@ -1141,6 +1141,45 @@ t.textContent='فتحنا واتساب ومعه بيانات طلبك. اضغط 
 <script>
 /* على الهاتف يفتح mailto تطبيق البريد (مثل Gmail) مباشرة */
 if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){var cv=document.getElementById('cv-btn');cv.href='mailto:celiaacademy@hotmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%85%D8%B9%D9%84%D9%85%20-%20CV';cv.removeAttribute('target');}
+</script>
+<!-- celia-app-promo: زر تحميل التطبيق وإعلان كل 3 دقائق -->
+<style>
+.cp-fab{position:fixed;inset-inline-end:16px;bottom:22px;z-index:60;padding:13px 18px;border-radius:999px;background:linear-gradient(135deg,#C9A24B,#E8CC82);color:#101115!important;font-family:inherit;font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+dialog.cp-ad{width:min(380px,90vw);padding:28px 22px;border:2px solid #C9A24B;border-radius:20px;background:#101115;color:#fff;text-align:center;direction:rtl}
+dialog.cp-ad::backdrop{background:rgba(0,0,0,.65)}
+.cp-ad h2{margin:6px 0 10px;color:#E8CC82;font-size:1.5rem}
+.cp-ad p{margin:0 0 18px;line-height:1.8;color:#eee}
+.cp-ad a{display:block;padding:13px;border-radius:999px;background:linear-gradient(135deg,#C9A24B,#E8CC82);color:#101115;font-weight:700;text-decoration:none}
+.cp-ad button{margin-top:10px;border:0;background:none;color:#bbb;font:inherit;cursor:pointer;padding:8px 16px}
+.cp-ad small{display:block;margin-top:6px;color:#999}
+@media print{.cp-fab,.cp-ad{display:none!important}}
+</style>
+<script>
+(function(){
+  var URL_APK='https://github.com/celia-academ/celia-app/releases/latest/download/celia.apk';
+  var EVERY=3*60*1000, KEY='celiaAdTime', ua=navigator.userAgent;
+  // لا يظهر داخل نافذة الألعاب، ولا داخل التطبيق المثبّت، ولا على آيفون
+  if(window.self!==window.top||/; wv\)/.test(ua)||/iPhone|iPad|iPod/.test(ua)||matchMedia('(display-mode: standalone)').matches||document.referrer.indexOf('android-app://')===0)return;
+  document.body.insertAdjacentHTML('beforeend',
+    '<a class="cp-fab" href="'+URL_APK+'">📲 حمّل تطبيق سيليا</a>'+
+    '<dialog class="cp-ad" aria-label="إعلان تطبيق سيليا"><div style="font-size:3rem">🎮📚</div>'+
+    '<h2>العب… وانت بتتعلّم!</h2><p>حمّل تطبيق <b>سيليا</b> وخلّي المذاكرة أحلى وقت في يومك.<br>ألعاب وتحديات تقوّيك خطوة بخطوة 🏆</p>'+
+    '<a href="'+URL_APK+'">⬇️ حمّل التطبيق الآن</a><button type="button">مش دلوقتي</button><small>لأجهزة أندرويد</small></dialog>');
+  var ad=document.querySelector('dialog.cp-ad');
+  function read(){try{return +sessionStorage.getItem(KEY)}catch(e){return 0}}
+  var last=read()||Date.now();
+  function mark(){last=Date.now();try{sessionStorage.setItem(KEY,last)}catch(e){}}
+  if(!read())mark();
+  ad.querySelector('button').onclick=function(){ad.close()};
+  ad.querySelector('a').onclick=function(){ad.close()};
+  ad.addEventListener('close',mark);
+  setInterval(function(){
+    var f=document.activeElement;
+    // يتأجل أثناء اختبار المستوى أو لعبة مفتوحة أو الكتابة في نموذج
+    if(document.hidden||Date.now()-last<EVERY||document.querySelector('dialog[open],#nx')||(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName)))return;
+    mark();ad.showModal();
+  },5000);
+})();
 </script>
 </body>
 </html>
