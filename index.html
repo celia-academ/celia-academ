@@ -296,6 +296,13 @@ footer{padding:40px 0 22px}.foot{gap:28px}
 .faq-group{font-size:1.15rem;color:var(--primary);margin:30px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}.section-title+.faq-group{margin-top:0}
 
 </style>
+<style>/* ترتيب أزرار الواجهة */
+.hero .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:460px;grid-template-areas:none}
+.hero .hero-cta a:nth-child(n){grid-area:auto}
+.hero .hero-cta .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0;padding-inline:10px;text-align:center;box-sizing:border-box}
+.hero .hero-cta .btn:first-child,.hero .hero-cta .btn:last-child{grid-column:1/-1}
+@media(max-width:600px){.hero .hero-cta{margin-inline:auto}.hero .hero-cta .btn{font-size:.9rem}}
+</style>
 </head>
 <body>
 <a class="skip" href="#course">انتقل إلى المحتوى</a>
@@ -309,7 +316,7 @@ footer{padding:40px 0 22px}.foot{gap:28px}
 <div>
 <h1><br>أمانة • إتقان • نجاح</h1>
 <p>دعم أكاديمي متكامل للمناهج العربية والخليجية واللغات والحاسوب، بأعلى جودة ومتابعة مستمرة.</p>
-<div class="hero-cta"><a href="https://github.com/celia-academ/celia-app/releases/latest/download/celia.apk" class="btn btn-accent">📲 حمّل تطبيق سيليا</a><a href="#booking" class="btn btn-accent"><i class="fa-solid fa-graduation-cap"></i> ابدأ الحجز الآن</a><a href="placement.html" class="btn btn-ghost"><i class="fa-solid fa-clipboard-check"></i> اختبارات تحديد مستوى</a><a href="https://wa.me/201202328529" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> تحدث مع الإدارة</a></div>
+<div class="hero-cta"><a href="#booking" class="btn btn-accent"><i class="fa-solid fa-graduation-cap"></i> ابدأ الحجز الآن</a><a href="placement.html" class="btn btn-ghost"><i class="fa-solid fa-clipboard-check"></i> اختبارات تحديد مستوى</a><a href="https://github.com/celia-academ/celia-app/releases/latest/download/celia.apk" class="btn btn-ghost">📲 حمّل تطبيق سيليا</a><a href="https://wa.me/201202328529" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> تحدث مع الإدارة</a></div>
 <div class="hero-facts"><span><i class="fa-solid fa-calendar-check"></i>منذ 2017</span><span><i class="fa-solid fa-video"></i>أونلاين وحضوري</span><span><i class="fa-solid fa-earth-africa"></i>ندعم مناهج الخليج</span></div>
 </div>
 <div class="arch"><div class="arch-in"><img src="logo.png" alt="طلاب أكاديمية سيليا" fetchpriority="high" decoding="async"></div><img class="seal" src="top-image.png" alt="شعار أكاديمية سيليا"></div>
